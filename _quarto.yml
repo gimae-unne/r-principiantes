@@ -1,0 +1,24 @@
+project:
+  type: website
+  output-dir: docs
+website:
+  title: "R para principiantes"
+  navbar:
+    left:
+      - text: "foo"
+        href: foo.qmd
+
+execute:
+  output: false
+  warning: false
+  eval: false
+date: now
+date-format: MM-YYYY
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    number-sections: true
+    smooth-scroll: true
