@@ -1,12 +1,19 @@
 project:
   type: website
   output-dir: docs
+lang: es
 website:
   title: "R para principiantes"
   navbar:
     left:
-      - text: "foo"
-        href: foo.qmd
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Primeros Pasos"
+        href: guias/primeros_pasos/index.qmd
+      - text: "Guías"
+        menu:
+          - text: "Guía 01"
+            href: guias/guia_01/index.qmd
 
 execute:
   output: false

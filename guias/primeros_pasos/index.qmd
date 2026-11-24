@@ -1,0 +1,104 @@
+
+
+<!--
+TODO:
+  - Agregar instrucciones para desactivar el guardado y restauración de la sesión en RStudio
+  - Agregar instrucciones para el uso de rig y pak
+-->
+
+# Introducción
+
+En esta guía se proporciona una explicación detallada y paso a paso para instalar y configurar R y RStudio en los sistemas operativos más comúnes: Windows, macOS y Linux.
+
+*R* es un leguaje de programación orientado al análisis estadístico y gráficos, y *RStudio* es un entorno de desarrollo integrado (IDE) que facilita su uso.
+
+## Requisitos previos
+
+Antes de comenzar, asegúrese de tener una conexión a internet estable y permisos de administrador en su equipo.
+
+# Instalación en Windows
+
+1. Descargar R:
+  - Visite la página oficial del CRAN (<https://cran.r-project.org>) y haga click en *Download R for Windows*.
+  - Luego seleccione *base* y haga click en el enlace para descargar la versión más reciente del instalardor de R.
+
+2. Ejecutar el instalador:
+  - Haga doble click sobre el archivo descargado (por ejemplo: R-4.x.x-win.exe).
+  - Siga los pasos del asistente de instalación. Se recomienda dejar las opciones por defecto.
+
+3. Descargar RStudio:
+  - Visite <https://posit.co/download/rstudio-desktop/> y seleccione la versión gratuita de RStudio Desktop.
+  - Descargue el archivo ejecutable para Windows.
+
+4. Instalar RStudio:
+  - Ejecute el instador de RStudio (por ejemplo, RStudio-x.x.x.exe).
+  - Siga las instrucciones del asistente.
+
+# Instalación en macOS
+
+1. Descargar R:
+  - En <https://cran.r-project.org>, haga click en *Download R for macOS*.
+  - Elija el archivo .pkg más reciente y descarguelo.
+
+2. Instalar R:
+  - Haga doble click sobre el archivo .pkg descargado y siga las instrucciones del instalador.
+
+3. Descargar e instalar RStudio:
+  - Desde <https://posit.co/dowload/rstudio-desktop>, seleccione el instalardor para macOS.
+  - Arrastre RStudio a la carpeta de Aplicaciones una vez descargado el archivo .dmg.
+
+# Instalación en Linux (Debian/Ubuntu)
+
+1. Instalar R desde terminal:
+  - Abra la terminal y ejecute los siguientes comandos:
+
+  ```sh
+  sudo apt update
+  sudo apt install r-base
+  ```
+
+2. Verificar instalación:
+  - Ejecute *R* en la terminal para comprobar que se ha instalado correctamente.
+
+3. Instalar RStudio:
+  - Descargar el archivo .deb desde <https://posit.co/download/rstudio-desktop>.
+  - Instale RStudio con el comando:
+
+  ```sh
+  sudo apt install rstudio-x.x.x-amd64.deb
+  ```
+
+# Primer inicio y configuración
+
+Una vez instalados ambos programas, abra RStudio. Verá que *R* se ejecuta dentro del entorno de RStudio. Puede comenzar a escribir comandos en la consola o crear un nuevo script desde el menú File > New File > R Script. Es recomendable configurar RStudio desde Tools > Global Options para ajustar la apariencia, el comportamiento al iniciar, y otras preferencias del usuario.
+
+# Instalación de paquetes
+
+Cuando se instalan paquetes en R utilizando `install.packages()`, R descarga los paquetes desde repositorios de internet, como CRAN por defecto.
+
+```{.r}
+install.packages("nombre_del_paquete")
+```
+
+Existe una alternativa para instalar paquetes que ya han sido descargados previamente y se tienen almacenados localmente el la computadora.
+
+1. **Preparación de los paquetes**:
+  - Primero se deben colocar todos los archivos de paquetes (.tar.gz para sistemas Unix o .zip para Windows) en una carpeta local, por ejemplo `C:/offline_packages`.
+  - Estos paquetes deben haber sido descargados previamente desde un equipo con internet
+
+```r
+install.packages(
+  list.files("C:/offline_packages", full.names = TRUE),
+  repos = NULL,
+  type = "source"
+)
+```
+
+**Componentes del código**
+
+- `list.files()` lista todos los archivos en el directorio especificado.
+- `"C:/offline_packages"` es la ruta donde están almacenados los paquetes.
+- `full.names = TRUE` hace que se devuelvan las rutas completas de los archivos (no solo los nombres).
+- Normalmente `install.packages()` toma el nombre del paquete, pero aquí le pasamos directamente los archivos.
+- `repos = NULL` indica que no debe buscar en repositorios en línea.
+- `type = "source"` especifica que se instale desde los archivos fuente (los que están en la carpeta).

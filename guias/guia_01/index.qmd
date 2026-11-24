@@ -1,0 +1,183 @@
+# Asignación de variables
+
+```r
+# Número de especies de aves observadas en tres sitios diferentes
+aves_sitioA <- 25
+aves_sitioB <- 18
+aves_sitioC <- 32
+```
+
+
+::: {.callout-note}
+- **#** Agrega comentarios en R que no afectan la ejecución del código.
+- **<-** Es el operador de asignación en R.
+:::
+
+# Operaciones aritméticas básicas
+
+## Suma
+
+```r
+# Total de aves observadas
+total_aves <- aves_sitioA + aves_sitioB + aves_sitioC
+total_aves
+```
+
+Aquí sumamos los valores de las tres variables definidas previamente. Al ejecutar el nombre de una variable, `total_aves` en este caso, R imprime su valor en la consola.
+
+## Resta
+
+```r
+# Diferencia entre el sitio con más y menos aves
+diferencia <- aves_sitioC - aves_sitioB
+diferencia
+```
+
+Restamos el conteo menor (sitio B) del mayor (sitio C)
+
+# Vectores
+
+```r
+# Altura (en metros) de 5 árboles de la especie Quercus robur
+alturas_arboles <- c(12.5, 15.3, 9.8, 17.2, 14.6)
+
+# Peso en kilos de 6 ejemplares de lobo ibérico
+pesos_lobos <- c(34, 28, 41, 36, 39, 32)
+```
+
+Creamos dos vectores numéricos mediante la función `c()` (combine).
+
+::: {.callout-important}
+Notese que el separador decimal en R es el punto
+:::
+
+# Calcular la media y máximo
+
+```r
+mean(altura_arboles)
+
+max(pesos_lobos)
+```
+::: {.callout-note}
+`mean()` retorna el valorpromedio de un vector.
+
+`max()` devuelve el valor máximo de un vector.
+:::
+
+# Data frames
+
+A continución vamos a crear un data frame con un inventario de especies.
+
+```r
+inventario <- data.frame(
+    especie = c("Quercus ilex", "Lynx pardinus", "Pinus sylvestris", "Ursus arctos"),
+    tipo = c("flora", "fauna", "flora", "fauna"),
+    cantidad = c(150, 12, 89, 5),
+    protegida = c(FALSE, TRUE, FALSE, TRUE)
+)
+```
+
+Esto crea un data frame con cuatro columnas o variables
+
+- "especie" y "tipo", de tipo caracter.
+- "cantidad", de tipo numérica.
+- "protegida", de tipo booleana.
+
+ 
+::: {.callout-tip}
+En R los data frames se rellenan por columnas. Cada columna se comporta como un vector, por ende solo admite un tipo de datos. Aunque un data frame admite distintos tipos de datos en distintas columnas. 
+:::
+
+::: {.callout-important}
+Es escencial que los vectores que componen cada columna tenga la misma cantidad de elementos, si no fuera así la función arroja un error.
+:::
+
+## Visualizar la tabla
+
+```r
+# Ver la tabla completa en la consola
+inventario
+
+# Ver la tabla en una pestaña
+View(inventario)
+```
+
+## Visualizar una sola columna
+
+```r
+# Ver la primer columa del data frame
+inventario[1]
+
+# Ver la columna llamada "especie"
+inventario$especie
+```
+
+::: {.callout-note}
+El operador **$** nos permite acceder a cualquier elemento con nombre dentro de listas o data frames
+:::
+
+## Operaciones sobre una columna
+
+Utilizando lo anterior podemos realizar operaciones sobre una columan como si fueran un vector.
+
+```r
+# Cantidad total de individuos registrados
+sum(inventario$cantidad)
+
+# Porcentaje de especies protegidas
+mean(inventario$protegida) * 100
+```
+
+::: {.callout-note}
+Al calcular la media sobre variables booleanas obetenemos la proporción de TRUEs, en este caso la multiplicamos por 100 para obtener el porcentaje.
+:::
+
+# Gráficos
+
+A continuación crearemos gráficos utilizando los gráficos base de R.
+
+## Gráfico de barras
+
+
+```r
+# Gráficos de barras: Cantidad por especie
+barplot(
+    inventario$cantidad,
+    names.arg = inventario$especie,
+    main = "Individuos por especie",
+    ylab = "Cantidad",
+    col = c("darkgreen", "red3", "darkgreen", "red3"),
+    las = 2
+)
+```
+
+- **Primer argumento**: valores de las barras (eje y).
+- **names.arg**: etiquetas para las barras (eje x).
+- **main**: título del gráfico.
+- **ylab**: etiqueta del eje y.
+- **col**: colores de las barras.
+- **las**: orientación de las etiquetas (en este caso 2 corresponde a vertical).
+
+## Histrograma
+
+```r
+# Histrograma de alturas de árboles
+hist(
+    alturas_arboles,
+    main = "Distribución de alturas de Quercus robur",
+    xlab = "Altura (metros)",
+    col = "forestgreen"
+)
+```
+
+- **main**: título del gráfico.
+- **xlab**: etiqueta del eje x.
+- **col**: color de las barras.
+
+::: {.callout-tip}
+Una vez tengan los gráficos pueden probar cambiar algunos valores como el título o los colores. Recuerden que los colores pueden usar nombres (ej. "pink") o su valor hexadecimal (ej. #FFC0CB).
+:::
+
+
+
+
