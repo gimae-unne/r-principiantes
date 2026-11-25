@@ -2,3 +2,73 @@
 title: "Guía 03"
 ---
 
+# Vectores
+
+Un vector es la estructura más simple de R. Es un conjunto de **valores del mismo tipo**: todos numéricos, todos caracteres o todos lógicos.
+
+Los vectores son ideales para trabajar con una sola variable (una columan de datos, por ejemplo).
+
+```r
+subfamilias <- c("Myrmicinae", "Formicinae", "Ponerinae", "Dolichoderinae")
+
+plantas <- c("Fabaceae", "Solenaceae", "Asteraceaea", "Poaceae")
+
+abundancia <- c(34, 12, 45, 27)
+
+temperaturas <- c(22.5, 25.1, 27.0, 23.8)
+
+especie_objetivo <- c(TRUE, FALSE, TRUE, TRUE)
+```
+
+Los vectores también puede tener elementos nombrados, por ejemplo
+
+```r
+abundancia ̣<- c(Fabaceae = 34, Solenaceae = 12, Asteraceae = 45, Poaceae = 27)
+```
+
+::: {.callout-note}
+`c()` es la función para **concatenar** o agrupar elementos en un vector. También es posible concatenar dos vectores, por ejemplo en este caso: `c(subfamilias, plantas)`.
+:::
+
+# Matrices
+
+Una matriz es una tabla de dos dimensiones (filas y columnas), en la cual todos sus elementos deben ser del mismo tipo.
+
+```r
+abundancia_insectos <- matrix(c(5, 3, 0, 8, 2, 6), nrow = 2, byrow = TRUE)
+
+# Asignar nombres a las columnas
+colnames(abundancia_insectos) <- c("Coleoptera", "Diptera", "Hymenoptera")
+
+# Asignar nombres a las filas
+rownames(abundancia_insectos) <- c("Sitio1", "Sitio2")
+
+abundancia_insectos
+```
+
+- La función `matrix()` crea una matriz con los datos definidos en nuestro vector.
+ - `nrow = 2` la matriz tendrá dos filas.
+ - `byrow = TRUE` los valores se asignaran por filas (de izquierda a derecha). Recordemos que el comportamiento por defecto de R es asignar los valores por columnas.
+
+::: {.callout-important}
+Al nombrar columnas o filas es importante que el vector con los nombres tenga la misma longitud (cantidad de elementos) que el número de columnas o filas en la matriz.
+:::
+
+# Data frames
+
+Los data frames también son estructuras bidimensionales como las matrices, pero **admiten diferentes tipos de datos** por columna (números, texto, lógicos). Es la estructura más utilizada en análsis biológicos.
+
+**Características:**
+- Columnas pueden tener diferentes tipos de datos.
+- Similar a una hoja de calculo.
+- Ideal para datos de campo.
+
+```r
+hormigas <- data.frame(
+    especie = c("Pheidole sp1", "Camponotus sp1", "Linepithema sp1"),
+    subfamilia = c("Myrmicinae", "Formicinae", "Dolichoderinae"),
+    abundancia = c(34, 12, 45),
+    sitio = c("Bosque", "Pastizal", "Bosque")
+)
+hormigas
+```
