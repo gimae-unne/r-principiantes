@@ -1,0 +1,14 @@
+---
+title: "Guía 02"
+---
+
+En esta guía veremos errores comunes que nos podemos encontrar al programar en R. Los siguientes bloques de código poseen errores de distinto tipo (un error por bloque), nuestro trabajo será detectarlos y corregirlos, cada ejercicio tendrá una pista y la solución que se pueden revelar si lo desean con un click.
+
+::: {.callout-tip title="Pista" collapse="true"}
+Esto es una pista
+:::
+
+::: {.callout-warning title="Solución" collapse="true"}
+Esto es una solución
+:::
+
