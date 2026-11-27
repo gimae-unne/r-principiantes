@@ -72,3 +72,34 @@ hormigas <- data.frame(
 )
 hormigas
 ```
+
+# Listas
+
+Las **listas** son estructuras que pueden contener **objetos de distintos tipos y tamaños**. Se utilizan para almancenar información compleja y agrupada, como los resultados de un modelo estadístico o varios conjuntos de datos relacionados.
+
+**Características**
+- Pueden contener vectores, matrices, data frames e inclusive otras listas.
+- Son muy flexibles
+- Se accende a los elementos mediante [[*n*]] (donde *n* es el número de índice) o con *$* en el caso de que los elementos tengan nombre.
+
+```r
+datos_campania <- list(
+    fecha = "2025-07-20",
+    sitios = c("Sitio1", "Sitio2", "Sitio3"),
+    especies_hormigas = hormigas,
+    abundancia_matrix = abund_insectos,
+    clima = data.frame(
+        sitio = c("Sitio1", "Sitio2"),
+        Temp = c(23.5, 26.1),
+        Humedad = c(78, 81)
+    )
+)
+str(datos_campania)
+datos_campania
+```
+
+::: {.callout-tip}
+Intenten acceder a solo uno de los elementos de la lista, por ejemplo `datos_campania[[2]]` para acceder al segundo elemento o `datos_campania$sitios` para acceder al elemento llamado "sitios".
+
+Pero ¿cómo accederiamos a solo una columna del data frame "clima" dentro de la lista?
+:::
