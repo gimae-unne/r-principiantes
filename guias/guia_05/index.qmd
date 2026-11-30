@@ -2,3 +2,115 @@
 title: "Guía 05"
 ---
 
+# Matriz de datos
+
+```r
+# Crear el data frame
+datos <- data.frame(
+  especie = c("Sp1", "Sp2", "Sp3", "Sp4", "Sp5"),
+  bosque = c(10, 15, 20, 12, 18),
+  pastizal = c(5, 3, 8, 4, 6),
+  palmar = c(8, 10, 12, 6, 9)
+)
+
+# Ver estructura
+datos
+```
+
+# Calcular medidas de tendencia central por tratamiento
+
+```r
+# Media por tratamiento
+media_bosque <- mean(datos$bosque)
+media_pastizal <- mean(datos$pastizal)
+media_palmar <- mean(datos$palmar)
+
+# Mediana por tratamiento
+mediana_bosque <- median(datos$bosque)
+mediana_pastizal <- median(datos$pastizal)
+mediana_palmar <- median(datos$palmar)
+
+# Moda (función personalizada)
+get_mode <- function(v) {
+  uniqv <- unique(v)
+  uniqv[which.max(tabulate(match(v, uniqv)))]
+}
+
+moda_bosque <- get_mode(datos$bosque)
+moda_pastizal <- get_mode(datos$pastizal)
+moda_palmar <- get_mode(datos$palmar)
+```
+
+# Calcular medidas de dispersión por tratamiento
+
+```r
+# Rango
+rango_bosque <- max(datos$bosque) - min(datos$bosque)
+
+# Varianza
+var_bosque <- var(datos$bosque)
+
+# Desviación estandar
+sd_bosque <- sd(datos$bosque)
+
+# Rango intercuartil (IQR)
+iqr_bosque <- IQR(datos$bosque)
+```
+
+# Calcular medidas de posición or tratamiento
+
+```r
+# Cuantiles
+q1_bosque <- quantile(datos$bosque, probs = 0.25)
+q3_bosque <- quantile(datos$bosque, probs = 0.75)
+
+# Mínimo y máximo
+min_bosque <- min(datos$bosque)
+max_bosque <- max(datos$bosque)
+# O también
+min_max_bosque <- range(datos$bosque)
+```
+
+# Función para calcular todas las estadísticas
+
+```r
+estadisticas <- function(x) {
+  c(
+    media = mean(x),
+    mediana = median(x),
+    moda = get_mode(x),
+    min = min(x),
+    max = max(x),
+    rango = max(x) - min(x),
+    varianza = var(x),
+    SD = sd(x),
+    Q1 = quantile(x, 0.25),
+    Q3 = quantile(x, 0.75),
+    IQR = IQR(x)
+  )
+}
+```
+
+# Generación de tabla resumen
+
+Correr la función manualmente para cada columna no es muy eficiente, y menos aun si nuestra tabla tiene muchas columnas. Para aplicar una misma función a todas las columnas de una tabla podemos usar `sapply()`.
+
+```r
+resumen <- sapply(datos[, -1], estadisticas)
+tabla_resumen <- as.data.frame(t(resumen))
+```
+
+- `datos[, -1]` excluye la primer columna (especie)
+- `sapply()` aplica la función `estadisticas` a cada columna.
+- `t()` transpone la matriz
+- `as.data.frame()` convierte la matriz en un data frame.
+
+# Guarda los resultados
+
+```r
+# Ver tabla
+tabla_resumen
+
+# Guardar como csv
+write.csv(tabla_resumen, "output/tables/resumen_estadistico.csv", row.names = TRUE)
+```
