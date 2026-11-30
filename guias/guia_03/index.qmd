@@ -23,7 +23,7 @@ especie_objetivo <- c(TRUE, FALSE, TRUE, TRUE)
 Los vectores también puede tener elementos nombrados, por ejemplo
 
 ```r
-abundancia ̣<- c(Fabaceae = 34, Solenaceae = 12, Asteraceae = 45, Poaceae = 27)
+abundancia <- c(Fabaceae = 34, Solenaceae = 12, Asteraceae = 45, Poaceae = 27)
 ```
 
 ::: {.callout-note}
@@ -87,7 +87,7 @@ datos_campania <- list(
     fecha = "2025-07-20",
     sitios = c("Sitio1", "Sitio2", "Sitio3"),
     especies_hormigas = hormigas,
-    abundancia_matrix = abund_insectos,
+    abundancia_matrix = abundancia_insectos,
     clima = data.frame(
         sitio = c("Sitio1", "Sitio2"),
         Temp = c(23.5, 26.1),
