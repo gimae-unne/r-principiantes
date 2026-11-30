@@ -2,3 +2,134 @@
 title: "Guía 06"
 ---
 
+# Carga de paquetes
+
+Anteriormente estabamos cargando los paquetes cuando los necesitabamos en el script, pero lo ideal es cargarlos a todos al principio del script.
+
+```r
+# Paquetes
+library(tidyverse)
+library(dunn.test)
+```
+
+# Pruebas paramétricas
+
+## Creación de un data frame artificial
+
+```r
+set.seed(123)
+
+df_t_test <- data.frame(
+  abundancia_relativa = c(
+    rnorm(30, mean = 50, sd = 10),
+    rnorm(30, mean = 65, sd = 10)
+  ),
+  ambiente = factor(rep(c("pastizal", "bosque"), each = 30))
+)
+```
+
+Esto crea un data frame con 30 valores con distribución normal y media 50 para pastizal y 30 valores con distribución normal y media 65 para bosque. La función `set.seed()` al inicio nos permite fijar una semilla aleatoria para que los resultados sean reproducibles.
+
+## Prueba t de Student y d de Cohen
+
+Para ver si existen diferencias significativas en la media de dos muestras (pastizal y bosque en este caso) independientes. La d de Cohen nos permite medir el tamaño del efecto
+
+```r
+qqnorm(df_t_test[df_t_test$ambiente == "bosque",]$abundancia_relativa)
+qqline(df_t_test[df_t_test$ambiente == "bosque",]$abundancia_relativa)
+
+# Prueba t
+res_t_test <- t.test(abundancia_relativa ~ ambiente, data = df_t_test, var.equal = TRUE)
+res_t_test
+
+# d de Cohen
+res_cohens_d <- cohens_d(abundancia_relativa ~ ambiente, data = df_t_test)
+res_cohens_d
+```
+
+# Pruebas no paramétricas
+
+## Creación data frame
+
+Esta vez vamos a crear un data frame que tenga datos con una distribución gamma.
+
+```r
+df_mann_whitney <- data.frame(
+  nivel_anticuerpo = c(
+    rgamma(30, shape = 2, scale = 20),
+    rgamma(30, shape = 2.5, scale = 25)
+  ),
+  grupo = factor(rep(c("control", "tratamiento"), each = 30))
+)
+```
+
+## Prueba U de Mann-Whitney y tamaño del efecto
+
+La prueba U de Mann-Whitne es la versión no paramétrica del prueba t para comparar dos muestras independientes.
+
+```r
+qqnorm(df_mann_whitney[df_mann_whitney$grupo == "control",]$nivel_anticuerpo)
+qqline(df_mann_whitney[df_mann_whitney$grupo == "control",]$nivel_anticuerpo)
+# Prueba U
+res_mw_test <- wilcox.test(nivel_anticuerpo ~ grupo, data = df_mann_whitney, exact = FALSE)
+res_mw_test
+
+# Tamaño del efecto
+r_rank_biserial <- rank_biserial(nivel_anticuerpo ~ grupo, data = df_mann_whitney)
+```
+
+# ¿Y si hay más de dos grupos?
+
+Para comprobar si existen diferencias significativas entre más de dos grupos debemos utilizar ANOVA para variables paramétricas y Kruskal-Wallis para variables no paramétricas.
+
+```r
+# Carga de datos
+df_hormigas <- read.csv()
+```
+
+# ANOVA
+
+```r
+# Para la riqueza
+aov_riqueza <- aov(riqueza ~ ambiente, data = df_hormigas)
+resumen_aov_riqueza <- summary(aov_riqueza)
+resumen_aov_riqueza
+
+# Para la abundancia
+aov_abundancia <- aov(abundancia ~ ambiente, data = df_hormigas)
+resumen_aov_abundancia <- summary(aov_abundancia)
+resumen_aov_abundancia
+
+# Comprobamos residuales visualmente
+par(mfrow = c(2, 2))
+
+plot(aov_riqueza)
+plot(aov_abundancia)
+
+par(mfrow = c(1, 1))
+```
+
+Cómo se observa la abundancia no cumple con los supuestos del ANOVA, por lo tanto para esa variable debemos recurrir a una prueba no paramétrica.
+
+## Kruskal-Wallis
+
+```r
+kruskal_wallis_abundancia <- kruskal.test(abundancia ~ ambiente, data = df_hormigas)
+kruskal_wallis_abundancia
+```
+
+# Pero ¿qué grupos son diferentes?
+
+Las pruebas anteriores nos permiten saber si alguno de los grupos tiene diferencias significativas respecto a los otros pero no nos índica qué grupos. Para eso necesitas realizar pruebas *post-hoc*, la prueba de Tukey ara ANOVA y de Dunn para Kruskal-Wallis.
+
+## Prueba TukeyHSD (post-hoc ANOVA)
+```r
+res_tukey <- TukeyHSD(aov_riqueza)
+res_tukey
+```
+
+## Prueba de Dunn (post-hoc Kruskal-Wallis)
+
+```r
+res_dunn <- dunn.test(df_hormigas$abundancia, df_hormigas$ambiente, method = "bonferroni")
+```
