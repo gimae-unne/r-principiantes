@@ -2,3 +2,385 @@
 title: "Guía 07"
 ---
 
+# Instalación y carga de paquetes
+
+```r
+# Instalación (correr solamente una vez en caso de no tener los paquetes)
+install.packages("ggthemes")
+install.packages("ggsci")
+install.packages("ggpubr")
+install.packages("gapminder")
+install.packages("viridis")
+install.packages("RColorBrewer")
+
+# Carga de librerias
+library(tidyverse)
+library(ggthemes)
+library(ggsci)
+library(ggpubr)
+library(gapminder)
+library(viridis)
+library(RColorBrewer)
+```
+
+# Carga de datos
+
+```r
+ant_traits <- read.csv("data/ant_traits_ggplot.csv", header =
+TRUE, row.names = 1, sep = ",")
+ant_traits
+str(ant_traits)
+
+ant_traits$StingerPresence <- factor(ant_traits$StingerPresence)
+ant_traits$Behavior <- factor(ant_traits$Behavior)
+ant_traits$ForagingType <- factor(ant_traits$ForagingType)
+ant_traits$Habitat <- factor(ant_traits$Habitat)
+ant_traits$Diet <- factor(ant_traits$Diet)
+```
+
+# Gráficos base
+
+```r
+# Histrograma
+hist(ant_traits$BodyLenght_mm)
+
+# Gráfico de dispersión
+plot(x = ant_traits$Body_lenght_mm, y = ant_traits$HeadWidth_mm)
+
+# Gráfico de cajas (boxplot)
+boxplot(formula = ant_traits$BodyLenght_mm ~ ant_traits$Habitat)
+```
+
+## Gráficos base personalizados
+
+```r
+# Histrograma
+plot(
+  ant_traits$BodyLenght_mm,
+  col = "#74C9BC", # Color de relleno
+  border = "blue", # Color del borde
+  main = "Distribución de la longitud corporal" # Título
+  xlab = "Longitud corporal (mm)", # Etiquera eje x
+  ylba = "Conteo (frecuencias)" # Etiqueta eje y
+)
+
+# Gráfico de dispersión
+plot(
+  ant_traits$BodyLenght_mm, ants_traits$HeadWidth_mm,
+  col = "#C04F22", # color de los puntos
+  pch = 16, # Forma del punto (circulo relleno)
+  cex = 1.15 # Tamaño del punto (1.15 veces el tamaño normal)
+  main = "Relación longitud corporal - ancho de la cabeza", # Título
+  xlab = "Longitud corporal (mm)", # Etiqueta eje x
+  ylab = "Ancho de cabeza (mm)" # Etiqueta eje y
+  )
+  # Agrega línea de regresión
+  abline(lm(HeadWidth_mm ~ BodyLenght_mm, ants_traits), col = "gold4")
+```
+
+# Gráficos con ggplot2
+
+Utilizando `ggplot2` podemos crear gráficos mucho más personalizables que los gráficos base de R, donde podemos cambiar desde los colores hasta la tipografia siguiendo siempre la misma estructura básica.
+
+Por ejemplo para crear un gráfico de dispersión con ggplot2
+
+```r
+ggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE)
+```
+
+Como vemos los gráficos en ggplot2 se crear mediante una lógica de capas, añadiendo una sobre la otra mediante el operador `+`. En este caso
+
+- `ggplot()` crea el objeto del gráfico, **siempre** esta presente.
+- `geom_point()` añade puntos siguiendo el mapeado definido en `aes()` dentro de `gggplot()` (x = BodyLenght_mm, y = Headwitdth_mm).
+- `geom_smooth()` añade una líne de regresión
+
+A continuación veremos distintos tipos de gráficos para que se familiaricen con los geomas disponibles en ggplot2 y luego veremos como personalizar los gráficos.
+
+## Boxplot
+
+```r
+ggplot(ants_traits, aes(x = StingerPresence, y = Abundance)) +
+  geom_boxplot()
+```
+
+## Histrograma, densidad, y gráfico de puntos
+
+```r
+# Histograma
+ggplot(ants_traits, aes(x = Abundance)) +
+  geom_histrogram()
+
+# Grágfico de densidad
+ggplot(ants_traits, aes(x = Abundance)) +
+  geom_density()
+
+# Gráfico de puntos
+ggplot(ants_traits, aes(x = Abundance)) +
+  geom_dotplot()
+```
+
+## Gráficos de barras
+
+```r
+# Con una variable
+ggplot(ant_traits, aes(x = Habitat)) +
+  geom_bar()
+
+# Con una variable continua y una categórica
+ggplot(ant_traits, aes(x = Habitat, y = FoodItems)) +
+  geom_bar(stat = "identity")
+
+ggplot(ant_traits, aes(x = Habitat, y = Abundance)) +
+  geom_col()
+```
+
+## Boxplot Y gráfico de violin
+
+```r
+# Boxplot
+ggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +
+  geom_boxplot()
+
+# Gráfico de violin
+ggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +
+  geom_violin()
+```
+
+## Gráficos de puntos
+
+```r
+# Gráfico de puntos
+ggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +
+  geom_points()
+
+# Gráfico de puntos con línea de regresión
+ggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +
+  geom_points() +
+  geom_smooth(stat = "lm")
+```
+
+## Es posible combinar gráficos
+
+```r
+ggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +
+  geom_violin() +
+  geom_point()
+```
+
+# Personalización de gráficos con ggplot2
+
+A continuación verán varios gráficos demostrando la gran versatilidad que nos ofrece ggplot. Y también notaran que es posibles asignar los gráficos de ggplot a una variable (lo cual es lo recomendable).
+
+```r
+####Estéticas y Atributos
+ant_traits |>
+  ggplot(aes(x = BodyLength_mm, y = HeadWidth_mm)) +
+  geom_point(size = 3, alpha = 0.5) +
+  geom_point(aes(color = Habitat)) +
+  geom_smooth(
+    method = "lm",
+    color = "midnightblue",
+    fill = "orange",
+    alpha = 0.1
+  )
+
+#Personalización
+## Aspectos generales (atributos)
+##color y fill:
+ggplot(ant_traits, aes(x = BodyLength_mm)) +
+  geom_histogram(fill = "black", color = "white")
+
+##shape:
+ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +
+  geom_point(size = 3, shape = 16, color = "midnightblue")
+
+##size y alpha:
+ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +
+  geom_point(size = 2, alpha = 0.7)
+
+##Escalar estéticas categóricas
+ggplot(data = ant_traits, aes(x = Habitat, y = BodyLength_mm, fill = Habitat)) +
+  geom_boxplot(color = "black", size = 0.75) +
+  scale_fill_manual(values = c("orange", "red2", "yellow3", "darkblue"))
+
+#PALETAS PREDETERMINADAS
+ggplot(data = ant_traits, aes(x = Habitat, y = BodyLength_mm, fill = Habitat)) +
+  geom_boxplot(color = "black") +
+  ggplot2::scale_fill_brewer(palette = "Set3")
+
+ggplot(data = ant_traits, aes(x = Habitat, y = BodyLength_mm, fill = Habitat)) +
+  geom_boxplot(color = "black") +
+  ggsci::scale_fill_nejm()
+
+####Escalar estéticas continuas
+##ESCALAR EL COLOR
+ggplot(
+  data = ant_traits,
+  aes(x = BodyLength_mm, y = HeadWidth_mm, color = Temperature_C)
+) +
+  geom_point(size = 2) +
+  viridis::scale_color_viridis(option = "A")
+
+##ESCALAR LOS EJES (x y)
+ggplot(
+  data = ant_traits,
+  aes(x = BodyLength_mm, y = HeadWidth_mm, color = Temperature_C)
+) +
+  geom_point(size = 2) +
+  scale_color_viridis(option = "A") +
+  scale_x_log10()
+
+#Aplicando todo
+Figura1 <- ggplot(data = ant_traits, aes(x = BodyLength_mm, fill = Habitat))
++geom_density(color = "black", linewidth = 1, linetype = 5, alpha = 0.75) +
+  scale_fill_jama(name = "Tipo de \nhábitat")
+Figura1
+
+Figura2 <- ggplot(
+  data = ant_traits,
+  aes(x = BodyLength_mm, y = HeadWidth_mm, color = Habitat)
+) +
+  geom_point(size = 2, alpha = 0.75) +
+  geom_smooth(color = "black", method = "lm", formula = y ~ x) +
+  scale_color_jama(name = "Tipo de \nhábitat")
+Figura2
+
+Figura3 <- ggplot(
+  data = ant_traits,
+  aes(x = Habitat, y = BodyLength_mm, fill = Habitat)
+) +
+  geom_point(size = 1.9, shape = 21, alpha = 1) +
+  geom_boxplot(color = "black", alpha = 0.9) +
+  scale_fill_jama(name = "Tipo de \nhábitat") +
+  scale_color_jama(name = "Tipo de \nhábitat")
+Figura3
+
+####Títulos y anotaciones
+Figura1 +
+  ggtitle("Distribución de la longitud corporal por hábitat") +
+  xlab("Longitud corporal (mm)") +
+  ylab("Densidad")
+
+#Anotaciones con estadísticas
+anotacion1 <- tapply(
+  X = ant_traits$BodyLength_mm,
+  INDEX = ant_traits$Habitat,
+  FUN = mean
+)
+anotacion2 <- round(x = anotacion1, digits = 2)
+anotacion3 <- paste0("media: ", anotacion2)
+Figura1 +
+  labs(
+    title = "Distribución de la longitud corporal por hábitat",
+    x = "Longitud corporal (mm)",
+    y = "Densidad"
+  ) +
+  annotate(
+    geom = "text",
+    x = c(8, 10, 12),
+    y = c(0.15, 0.12, 0.09),
+    label = anotacion3,
+    size = 3.5
+  )
+
+####Comparaciones
+#Coeficiente de correlación
+Anotacion4 <- cor(
+  x = ant_traits$BodyLength_mm,
+  y = ant_traits$HeadWidth_mm,
+  method = "spearman"
+)
+Anotacion5 <- round(Anotacion4, 3)
+Anotacion4 <- paste0("Rho de \nSpearman = ", Anotacion4)
+Figura2 + annotate("text", x = 5, y = 2.5, label = ann2, size = 3.5)
+
+#Pruebas de hipótesis
+Figura3 + ggpubr::stat_compare_means()
+
+####Paneles (faceting)
+ggplot(ant_traits, aes(BodyLength_mm, HeadWidth_mm)) +
+  geom_point() +
+  facet_wrap(~Habitat)
+
+####Temas
+Figura1 + ggpubr::theme_pubclean()
+Figura1 + ggplot2::theme_minimal()
+
+####---- Exportación de gráficas-------- ####
+Figura4 <- ant_traits |>
+  filter(BodyLength_mm > 8) |>
+  ggplot(aes(x = Habitat, fill = Habitat)) +
+
+  geom_bar(color = "black", alpha = 0.9) +
+  labs(title = "Hormigas con longitud corporal >8mm", x = "", y = "Conteo") +
+  scale_fill_jama(name = "Tipo de \nhábitat") +
+  ggpubr::theme_pubclean()
+
+#Agrupar gráficas
+Lamina <- ggarrange(
+  Figura1,
+  Figura2,
+  Figura3,
+  Figura4,
+  ncol = 2,
+  nrow = 2,
+  labels = LETTERS[1:4],
+  common.legend = T,
+  legend = "bottom"
+)
+Lamina
+
+#Exportar
+ggsave(
+  filename = "FIGURA_HORMIGAS2.png",
+  plot = Lamina,
+  width = 40,
+  height = 20,
+  units = "cm",
+  dpi = 300,
+  limitsize = F
+)
+
+####Integración con tidyverse
+#Análisis integrado con manipulación de datos
+habitat_summary <- ant_traits |>
+  group_by(Habitat) |>
+  summarise(
+    MeanBodyLength = mean(BodyLength_mm),
+    MeanHeadWidth = mean(HeadWidth_mm),
+    Count = n()
+  )
+
+Figura5 <- habitat_summary |>
+  ggplot(aes(x = Habitat, y = MeanBodyLength, fill = Habitat)) +
+  geom_col() +
+  theme_classic() +
+  scale_fill_economist(name = "") +
+  labs(
+    x = "Hábitat",
+    y = "Longitud corporal promedio (mm)",
+    title = "Longitud corporal promedio por hábitat"
+  ) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5))
+
+Figura6 <- ant_traits |>
+  ggplot(aes(x = Temperature_C, y = BodyLength_mm, color = Habitat)) +
+  geom_point(size = 2) +
+  geom_smooth(method = "lm", se = FALSE, formula = y ~ x) +
+  theme_classic() +
+  scale_color_economist(name = "") +
+  labs(
+    x = "Temperatura (°C)",
+    y = "Longitud corporal (mm)",
+    title = "Relación temperatura-longitud corporal"
+  ) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5))
+
+ggarrange(Figura5, Figura6, common.legend = T, legend = "bottom")
+```
+
+::: {.callout-tip}
+Intenten hacer sus propios cambios tantos en los gráficos base como en los de ggplot.
+:::
