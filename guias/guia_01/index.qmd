@@ -55,10 +55,10 @@ Creamos dos vectores numéricos mediante la función `c()` (combine).
 Notese que el separador decimal en R es el punto
 :::
 
-# Calcular la media y máximo
+## Calcular la media y máximo
 
 ```r
-mean(altura_arboles)
+mean(alturas_arboles)
 
 max(pesos_lobos)
 ```
