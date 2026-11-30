@@ -18,11 +18,14 @@ website:
 execute:
   output: false
   warning: false
-  eval: false
 date: now
 date-format: MM-YYYY
 format:
   html:
+    code-line-numbers: true
+    syntax-highlighting: atom-one
+    code-block-border-left: true
+    code-block-bg: true
     theme: cosmo
     toc: true
     toc-depth: 2
