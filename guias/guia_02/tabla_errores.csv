@@ -1,0 +1,12 @@
+Tipo de error;Sintomas clásicos;Solución rápida
+Sintaxis mal cerrada;Simbolo + en consola;Revisar cierres de (), [], {}, “”
+Función no encontrada;Could not find function x;Cargar paquetes con library(), revisar error tipeo
+Objeto no encontrado;Object x not found;Verificar nombres con ls() o en pestaña environment
+Error en if;Error in if…;Asegurar condiciones lógicas (TRUE/FALSE)
+Índice fuera de rango;Subscript out of bounds; Verificar longitud de vecores
+Tipos inválidos;Non-numeric argument, invalid type; Comprobar con str(), convertir tipo
+Argumentos inválidos;Unused argument, missing argument;Revisar argumentos válidos con ?función
+Problemas con paquetes;Instalación fallida, funciones enmascaradas;Eliminar 00LOCK, paquete::función, actualizar paquetes
+RStudio no inicia;Pantalla en blanco, falla anterior;Renombrar .Rdata, reset estado
+Problemas gráficos o ggplot;Insufficient values, gráfico en blanco;Revisar valores y sintaxis ggplot()
+Resultados infectados por NAs;NA en cálculos;User na.rm = TRUE

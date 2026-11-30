@@ -2,7 +2,7 @@
 title: "Guía 02"
 ---
 
-En esta guía veremos errores comunes que nos podemos encontrar al programar en R. Los siguientes bloques de código poseen errores de distinto tipo (un error por bloque), nuestro trabajo será detectarlos y corregirlos, cada ejercicio tendrá una pista y la solución que se pueden revelar si lo desean con un click.
+En esta guía veremos errores comunes que nos podemos encontrar al programar en R. Los siguientes bloques de código poseen errores de distinto tipo (un error por bloque), nuestro trabajo será detectarlos y corregirlos, algunos ejercicios tendrán una pista y todos la solución que se pueden revelar si lo desean con un click.
 
 ::: {.callout-tip title="Pista" collapse="true"}
 Esto es una pista
@@ -12,3 +12,262 @@ Esto es una pista
 Esto es una solución
 :::
 
+# Errores de sintaxis
+
+Son errores que evitan la ejecución del código, ya que violan las reglas gramaticas del leguage. Por ejemplo, falta de comas o parantesís.
+
+**1**
+
+```r
+mean(c(1, 2 3))
+```
+
+::: {.callout-warning title="Solución" collapse="true"}
+Falta la coma entre el número 2 y 3
+
+mean(c(1, 2, 3))
+:::
+
+**2**
+
+```r
+sum(c(12, 43, 55)
+```
+
+Notese como la consola de R pasa de un `>` a un `+`, esto indica que falta cerrar algún simbolo par.
+
+::: {.callout-warning title="Solución" collapse="true"}
+Falta cerrar el parentésis de la funcion `sum()`
+
+```r
+sum(c(12, 43, 55))
+```
+:::
+
+**3**
+
+```r
+# Librerias
+library(dplyr)
+
+datos <- data.frame(
+  especies = c("Camponotus", "Pheidole", "Solenopsis", "Atta"),
+  riqueza = c(25, 30, 28, 11),
+  ambiente = c("bosque", "pastizal", "palmar", "espinal")
+)
+
+datos |>
+  select(especies)
+  filter(riqueza > 25)
+datos
+```
+
+::: {.callout-tip title="Pista" collapse="true"}
+La tabla "datos" deberia mostrar unicamente los valores mayores a 25. Prestar atención a la línea 11
+:::
+
+::: {.callout-warning title="Solución" collapse="true"}
+Falta el simbolo de tuberia (`|>`) en la línea 11
+
+```r
+# Librerias
+library(dplyr)
+
+datos <- data.frame(
+  especies = c("Camponotus", "Pheidole", "Solenopsis", "Atta"),
+  riqueza = c(25, 30, 28, 11),
+  ambiente = c("bosque", "pastizal", "palmar", "espinal")
+)
+
+datos |>
+  select(especies) |>
+  filter(riqueza > 25)
+datos
+```
+:::
+
+**4**
+
+```r
+mean(c(1, 2, 3, NA), na.RM = TRUE)
+```
+
+::: {.callout-tip title="Pista" collapse="true"}
+Existe un argumento mal escrito. `?mean()` nos permite ver los argumentos correctos.
+:::
+
+::: {.callout-warning title="Solución" collapse="true"}
+El argumento correcto es `na.rm = TRUE`. Recurden que R es *case sensitive*.
+
+```r
+mean(c(1, 2, 3, NA), na.rm = TRUE)
+```
+:::
+
+# Errores en tiempo de ejecución (runtime errors)
+
+Son errores que ocurrer a la hora de la ejecución, ya que la sintaxis es correcta, pero produce estados o datos invalidos.
+
+**1**
+
+```r
+dato$bosque
+```
+
+::: {.callout-tip title="Pista" collapse="true"}
+"object *x* not found" nos indique el objeto no existe
+:::
+
+::: {.callout-warning title="Solución" collapse="true"}
+El nombre correcto es "datos"
+
+```r
+datos$bosque
+```
+:::
+
+**2**
+
+```r
+men(c(1, 2, 3))
+
+ymd("2020-01-01")
+```
+
+::: {.callout-tip title="Pista" collapse="true"}
+El error "could not find function" nos indíca que R no pudo encontrar la fución, ya sea por un error de tipeo o porque pertenece a un paquete que aun no cargamos
+:::
+
+::: {.callout-warning title="Solución" collapse="true"}
+La función correcta es `mean()` y la función `ymd()` corresponde al paquete `lubridate`.
+
+```r
+library(lubridate)
+
+mean(c(1, 2, 3))
+ymd("2020-01-01")
+```
+:::
+
+**3**
+
+```r
+x <- NA
+
+if (x > 0) {
+  print("positivo")
+}
+```
+
+::: {.callout-tip title="Pista" collapse="true"}
+"Error in if (x > 0) ..." nos indica que el condicional no esta devolviendo TRUE/FALSE sino que NA.
+:::
+
+::: {.callout-warning title="Solución" collapse="true"}
+En este caso hay dos soluciones, verificar que el objeto no sea NA dentro del condicional
+
+```r
+if (!is.na(x) && x > 0) {
+  print("positivo")
+}
+```
+
+Ó utilizar `ifelse`
+
+```r
+ifelse(x > 0, "positivo", "no positivo ó NA")
+```
+:::
+
+**4**
+
+```r
+vec <- c(10, 20, 30)
+
+vec[5]
+```
+
+::: {.callout-tip title="Pista" collapse="true"}
+Nuestro vector tiene solo 3 elementos
+:::
+
+::: {.callout-warning title="Solución" collapse="true"}
+Asegurarse que los índices esten dentro del rango. Pueden user `lenght(vector)` o `nrow(data_frame)` para comprobarlos.
+
+```r
+vec <- c(10 ,20, 30)
+
+vec[3]
+```
+:::
+
+**5**
+
+```r
+df <- data.frame(val = c("342", "234", "543"))
+
+sum(df$name)
+```
+
+::: {.callout-tip title="Pista" collapse="true"}
+El tipo de datos no concide con el esperado por la función `sum()`
+:::
+
+::: {.callout-warning title="Solución" collapse="true"}
+Siempre asegurarse que el tipo de datos sea el correcto de acuerdo a la función o transformarlo al correcto. Es posible usar `typeof()` o `str()` para comprobarlo.
+
+```r
+df <- data.frame(val = c("342", "234", "543"))
+
+typeof(df$val)
+
+# Transformamos a valores numericos
+df$val <- as.numeric(df$val)
+
+sum(df$val)
+```
+:::
+
+## Problemas con paquetes: instalación, carga o conflicto
+
+Cargar varios paquetes que contienen funciones con el mismo nombre (como `select()`, `filter()`, `summarize()`), produce lo que se llama enmascaramiento de funciones (*masking*). Donde R toma la función de la última libreria cargada, esto puede producir comportamientos inesperados si no se le presta atención.
+
+**Diagnostico** (reemplazar "función" por el nombre de nuestra función)
+
+- Usar `??función` para buscar documentacion. Esto abre la ayuda en R mostrando todas las funciones con ese nombre en los paquetes instalados.
+- Usar `find(función)`. Muestra en qué paquete está disponible dicha función, el primer resutado es el usado por defecto.
+- Usar `conflicts()` permite ver funciones enmascaradas. Devuelve una lista de de funciones con nombres duplicados.
+
+En el caso de que queramos usar una función enmascarada o para evitar cualquier tipo de conflicto. Podemos definirla de forma explicita con `paquete::función`, lo que le indíca a R de que paquete sacar la función.
+
+```r
+# Ambas tienen una funcion llamada select()
+library(dplyr)
+library(MASS)
+
+# Muestra en que paquete esta cada select()
+find("select")
+
+# Muestra los conflictos
+conflicts()
+
+# Busca ayuda de la funcion select en todos los paquetes instalados
+??select
+
+# Llamar a select() de forma explicita
+dplyr::select(mtcars, mpg)
+```
+
+# Tabla de resumen
+
+```{r}
+#| echo: false
+#| output: true
+library(gt)
+tabla_resumen <- read.csv2("tabla_errores.csv", header = TRUE, check.names = FALSE)
+gt(tabla_resumen)|>
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_column_labels()
+  )
+```
