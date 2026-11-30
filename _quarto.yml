@@ -14,6 +14,16 @@ website:
         menu:
           - text: "Guía 01"
             href: guias/guia_01/index.qmd
+          - text: "Guía 02"
+            href: guias/guia_02/index.qmd
+          - text: "Guía 03"
+            href: guias/guia_04/index.qmd
+          - text: "Guía 05"
+            href: guias/guia_05/index.qmd
+          - text: "Guía 06"
+            href: guias/guia_06/index.qmd
+          - text: "Guía 07"
+            href: guias/guia_07/index.qmd
 
 execute:
   output: false
