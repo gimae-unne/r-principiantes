@@ -126,39 +126,46 @@
     "text": "2.2 Resta\n# Diferencia entre el sitio con más y menos aves\ndiferencia &lt;- aves_sitioC - aves_sitioB\ndiferencia\nRestamos el conteo menor (sitio B) del mayor (sitio C)"
   },
   {
+    "objectID": "guias/guia_01/index.html#calcular-la-media-y-máximo",
+    "href": "guias/guia_01/index.html#calcular-la-media-y-máximo",
+    "title": "Guía 01",
+    "section": "3.1 Calcular la media y máximo",
+    "text": "3.1 Calcular la media y máximo\nmean(alturas_arboles)\n\nmax(pesos_lobos)\n\n\n\n\n\n\nNota\n\n\n\nmean() retorna el valorpromedio de un vector.\nmax() devuelve el valor máximo de un vector."
+  },
+  {
     "objectID": "guias/guia_01/index.html#visualizar-la-tabla",
     "href": "guias/guia_01/index.html#visualizar-la-tabla",
     "title": "Guía 01",
-    "section": "5.1 Visualizar la tabla",
-    "text": "5.1 Visualizar la tabla\n# Ver la tabla completa en la consola\ninventario\n\n# Ver la tabla en una pestaña\nView(inventario)"
+    "section": "4.1 Visualizar la tabla",
+    "text": "4.1 Visualizar la tabla\n# Ver la tabla completa en la consola\ninventario\n\n# Ver la tabla en una pestaña\nView(inventario)"
   },
   {
     "objectID": "guias/guia_01/index.html#visualizar-una-sola-columna",
     "href": "guias/guia_01/index.html#visualizar-una-sola-columna",
     "title": "Guía 01",
-    "section": "5.2 Visualizar una sola columna",
-    "text": "5.2 Visualizar una sola columna\n# Ver la primer columa del data frame\ninventario[1]\n\n# Ver la columna llamada \"especie\"\ninventario$especie\n\n\n\n\n\n\nNota\n\n\n\nEl operador $ nos permite acceder a cualquier elemento con nombre dentro de listas o data frames"
+    "section": "4.2 Visualizar una sola columna",
+    "text": "4.2 Visualizar una sola columna\n# Ver la primer columa del data frame\ninventario[1]\n\n# Ver la columna llamada \"especie\"\ninventario$especie\n\n\n\n\n\n\nNota\n\n\n\nEl operador $ nos permite acceder a cualquier elemento con nombre dentro de listas o data frames"
   },
   {
     "objectID": "guias/guia_01/index.html#operaciones-sobre-una-columna",
     "href": "guias/guia_01/index.html#operaciones-sobre-una-columna",
     "title": "Guía 01",
-    "section": "5.3 Operaciones sobre una columna",
-    "text": "5.3 Operaciones sobre una columna\nUtilizando lo anterior podemos realizar operaciones sobre una columan como si fueran un vector.\n# Cantidad total de individuos registrados\nsum(inventario$cantidad)\n\n# Porcentaje de especies protegidas\nmean(inventario$protegida) * 100\n\n\n\n\n\n\nNota\n\n\n\nAl calcular la media sobre variables booleanas obetenemos la proporción de TRUEs, en este caso la multiplicamos por 100 para obtener el porcentaje."
+    "section": "4.3 Operaciones sobre una columna",
+    "text": "4.3 Operaciones sobre una columna\nUtilizando lo anterior podemos realizar operaciones sobre una columan como si fueran un vector.\n# Cantidad total de individuos registrados\nsum(inventario$cantidad)\n\n# Porcentaje de especies protegidas\nmean(inventario$protegida) * 100\n\n\n\n\n\n\nNota\n\n\n\nAl calcular la media sobre variables booleanas obetenemos la proporción de TRUEs, en este caso la multiplicamos por 100 para obtener el porcentaje."
   },
   {
     "objectID": "guias/guia_01/index.html#gráfico-de-barras",
     "href": "guias/guia_01/index.html#gráfico-de-barras",
     "title": "Guía 01",
-    "section": "6.1 Gráfico de barras",
-    "text": "6.1 Gráfico de barras\n# Gráficos de barras: Cantidad por especie\nbarplot(\n    inventario$cantidad,\n    names.arg = inventario$especie,\n    main = \"Individuos por especie\",\n    ylab = \"Cantidad\",\n    col = c(\"darkgreen\", \"red3\", \"darkgreen\", \"red3\"),\n    las = 2\n)\n\nPrimer argumento: valores de las barras (eje y).\nnames.arg: etiquetas para las barras (eje x).\nmain: título del gráfico.\nylab: etiqueta del eje y.\ncol: colores de las barras.\nlas: orientación de las etiquetas (en este caso 2 corresponde a vertical)."
+    "section": "5.1 Gráfico de barras",
+    "text": "5.1 Gráfico de barras\n# Gráficos de barras: Cantidad por especie\nbarplot(\n    inventario$cantidad,\n    names.arg = inventario$especie,\n    main = \"Individuos por especie\",\n    ylab = \"Cantidad\",\n    col = c(\"darkgreen\", \"red3\", \"darkgreen\", \"red3\"),\n    las = 2\n)\n\nPrimer argumento: valores de las barras (eje y).\nnames.arg: etiquetas para las barras (eje x).\nmain: título del gráfico.\nylab: etiqueta del eje y.\ncol: colores de las barras.\nlas: orientación de las etiquetas (en este caso 2 corresponde a vertical)."
   },
   {
     "objectID": "guias/guia_01/index.html#histrograma",
     "href": "guias/guia_01/index.html#histrograma",
     "title": "Guía 01",
-    "section": "6.2 Histrograma",
-    "text": "6.2 Histrograma\n# Histrograma de alturas de árboles\nhist(\n    alturas_arboles,\n    main = \"Distribución de alturas de Quercus robur\",\n    xlab = \"Altura (metros)\",\n    col = \"forestgreen\"\n)\n\nmain: título del gráfico.\nxlab: etiqueta del eje x.\ncol: color de las barras.\n\n\n\n\n\n\n\nTip\n\n\n\nUna vez tengan los gráficos pueden probar cambiar algunos valores como el título o los colores. Recuerden que los colores pueden usar nombres (ej. “pink”) o su valor hexadecimal (ej. #FFC0CB)."
+    "section": "5.2 Histrograma",
+    "text": "5.2 Histrograma\n# Histrograma de alturas de árboles\nhist(\n    alturas_arboles,\n    main = \"Distribución de alturas de Quercus robur\",\n    xlab = \"Altura (metros)\",\n    col = \"forestgreen\"\n)\n\nmain: título del gráfico.\nxlab: etiqueta del eje x.\ncol: color de las barras.\n\n\n\n\n\n\n\nTip\n\n\n\nUna vez tengan los gráficos pueden probar cambiar algunos valores como el título o los colores. Recuerden que los colores pueden usar nombres (ej. “pink”) o su valor hexadecimal (ej. #FFC0CB)."
   },
   {
     "objectID": "guias/guia_03/index.html",
