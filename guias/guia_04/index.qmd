@@ -2,3 +2,89 @@
 title: "Guía 04"
 ---
 
+# Carga de datos
+
+A continuación veremos distintas formas de cargar datos dentro de nuestra sesión de R, utilizanso funciones base, cómo también las del paquete `readr` (incluido en el tidyverse).
+
+## Con las funciones base
+```r
+datos_txt <- read.table("data/datos.txt", header = TRUE, sep = "\t")
+
+datos_01 <- read.csv("data/datos1.csv", header = TRUE, row.names = 1, sep = ";", dec = ",")
+
+datos <- read.csv2("data/datos.csv", header = TRUE)
+
+datos_02 <- read.csv2("data/datos2.csv", header = TRUE, na.strings = c("NA", "N/A", ""))
+```
+
+# Manipulación de datos
+
+```r
+abundancia_ec <- datos |>
+  filter(estado_conservacion != "" & !is.na(estado_conservacion)) |>
+  group_by(estado_conservacion, especie) |>
+  summarise(ABUNDANCIA = sum(abundancia), .groups = "drop") |>
+  pivot_wider(
+    names_from = estado_conservacion,
+    values_from = ABUNDANCIA,
+    values_fill = 0
+  ) |>
+  column_to_rownames("especie")
+```
+
+- `group_by()` crea grupos únicos por estado de conservacion y especie.
+- `summarise()` calcula la abundancia por grupo.
+- `.groups = "drop"` elimina la estructura de grupos despues del cálculo.
+- `pivot_wider()` convierte los estados de conservación en columnas (transforma la tabla larga en una tabla ancha).
+- `values_fill = 0` reemplaza NAs con ceros.
+- `column_to_rownames()` convierte nombres de especies en identificadores de filas.
+
+# Convertir datos de abundancia en datos de incidencia (presencia/ausencia)
+
+Para algunos analisis se utilizan datos de incidencia, para poder convertir nuestra tabla de abundancias en una de incidencia reemplazamos todos los valores mayores a cero por unos.
+
+```r
+# Método base
+matriz_incidencia <- ifelse(abundancia_ec, > 0, 1, 0)
+
+# Utilizando vegan
+library(vegan)
+
+matriz_incidencia_vg <- decostand(abundancia, method = "pa")
+```
+
+# Guardado de datos
+
+```r
+# Con la función base
+write.csv(abundancia_ec, file = "output/tables/abundancia_estado_conservacion.csv", row.names = FALSE)
+
+# Con la libreria readr (tidyverse)
+write_csv(abundancia_ec, file = "output/tables/abundancia_estado_conservacion.csv")
+```
+
+Lo anterior es util para guardar tablas, pero ¿que pasa si queremos guardar un objeto completo? Como una lista por ejemplo. En ese caso podemos guardarlo como un archivo `RDS` (propio de R).
+
+```r
+# Vamos a crear una lista con la tabla de abundancia e incidencia primero
+
+tablas <- list(
+  abundancia = abundancia_ec
+  incidencia = matriz_incidencia_vg
+)
+
+# Guardar un archivo RDS
+saveRDS(tablas, "data/output/abund_incidencia.rds")
+
+# Y para cargarlo
+tablas <- readRDS("data/output/abund_incidencia.rds")
+
+# Tambien podemos hacerlo con funciones de readr
+# Para guardar
+write_rds(tablas, "data/output/abund_incidencia.rds")
+
+# Para cargarlo
+tablas <- read_rds("data/output/abund_incidencia.rds")
+```
+
+
