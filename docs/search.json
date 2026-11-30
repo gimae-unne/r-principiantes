@@ -1,5 +1,110 @@
 [
   {
+    "objectID": "guias/guia_06/index.html",
+    "href": "guias/guia_06/index.html",
+    "title": "Guía 06",
+    "section": "",
+    "text": "Anteriormente estabamos cargando los paquetes cuando los necesitabamos en el script, pero lo ideal es cargarlos a todos al principio del script.\n# Paquetes\nlibrary(tidyverse)\nlibrary(dunn.test)"
+  },
+  {
+    "objectID": "guias/guia_06/index.html#creación-de-un-data-frame-artificial",
+    "href": "guias/guia_06/index.html#creación-de-un-data-frame-artificial",
+    "title": "Guía 06",
+    "section": "2.1 Creación de un data frame artificial",
+    "text": "2.1 Creación de un data frame artificial\nset.seed(123)\n\ndf_t_test &lt;- data.frame(\n  abundancia_relativa = c(\n    rnorm(30, mean = 50, sd = 10),\n    rnorm(30, mean = 65, sd = 10)\n  ),\n  ambiente = factor(rep(c(\"pastizal\", \"bosque\"), each = 30))\n)\nEsto crea un data frame con 30 valores con distribución normal y media 50 para pastizal y 30 valores con distribución normal y media 65 para bosque. La función set.seed() al inicio nos permite fijar una semilla aleatoria para que los resultados sean reproducibles."
+  },
+  {
+    "objectID": "guias/guia_06/index.html#prueba-t-de-student-y-d-de-cohen",
+    "href": "guias/guia_06/index.html#prueba-t-de-student-y-d-de-cohen",
+    "title": "Guía 06",
+    "section": "2.2 Prueba t de Student y d de Cohen",
+    "text": "2.2 Prueba t de Student y d de Cohen\nPara ver si existen diferencias significativas en la media de dos muestras (pastizal y bosque en este caso) independientes. La d de Cohen nos permite medir el tamaño del efecto\nqqnorm(df_t_test[df_t_test$ambiente == \"bosque\",]$abundancia_relativa)\nqqline(df_t_test[df_t_test$ambiente == \"bosque\",]$abundancia_relativa)\n\n# Prueba t\nres_t_test &lt;- t.test(abundancia_relativa ~ ambiente, data = df_t_test, var.equal = TRUE)\nres_t_test\n\n# d de Cohen\nres_cohens_d &lt;- cohens_d(abundancia_relativa ~ ambiente, data = df_t_test)\nres_cohens_d"
+  },
+  {
+    "objectID": "guias/guia_06/index.html#creación-data-frame",
+    "href": "guias/guia_06/index.html#creación-data-frame",
+    "title": "Guía 06",
+    "section": "3.1 Creación data frame",
+    "text": "3.1 Creación data frame\nEsta vez vamos a crear un data frame que tenga datos con una distribución gamma.\ndf_mann_whitney &lt;- data.frame(\n  nivel_anticuerpo = c(\n    rgamma(30, shape = 2, scale = 20),\n    rgamma(30, shape = 2.5, scale = 25)\n  ),\n  grupo = factor(rep(c(\"control\", \"tratamiento\"), each = 30))\n)"
+  },
+  {
+    "objectID": "guias/guia_06/index.html#prueba-u-de-mann-whitney-y-tamaño-del-efecto",
+    "href": "guias/guia_06/index.html#prueba-u-de-mann-whitney-y-tamaño-del-efecto",
+    "title": "Guía 06",
+    "section": "3.2 Prueba U de Mann-Whitney y tamaño del efecto",
+    "text": "3.2 Prueba U de Mann-Whitney y tamaño del efecto\nLa prueba U de Mann-Whitne es la versión no paramétrica del prueba t para comparar dos muestras independientes.\nqqnorm(df_mann_whitney[df_mann_whitney$grupo == \"control\",]$nivel_anticuerpo)\nqqline(df_mann_whitney[df_mann_whitney$grupo == \"control\",]$nivel_anticuerpo)\n# Prueba U\nres_mw_test &lt;- wilcox.test(nivel_anticuerpo ~ grupo, data = df_mann_whitney, exact = FALSE)\nres_mw_test\n\n# Tamaño del efecto\nr_rank_biserial &lt;- rank_biserial(nivel_anticuerpo ~ grupo, data = df_mann_whitney)"
+  },
+  {
+    "objectID": "guias/guia_06/index.html#kruskal-wallis",
+    "href": "guias/guia_06/index.html#kruskal-wallis",
+    "title": "Guía 06",
+    "section": "5.1 Kruskal-Wallis",
+    "text": "5.1 Kruskal-Wallis\nkruskal_wallis_abundancia &lt;- kruskal.test(abundancia ~ ambiente, data = df_hormigas)\nkruskal_wallis_abundancia"
+  },
+  {
+    "objectID": "guias/guia_06/index.html#prueba-tukeyhsd-post-hoc-anova",
+    "href": "guias/guia_06/index.html#prueba-tukeyhsd-post-hoc-anova",
+    "title": "Guía 06",
+    "section": "6.1 Prueba TukeyHSD (post-hoc ANOVA)",
+    "text": "6.1 Prueba TukeyHSD (post-hoc ANOVA)\nres_tukey &lt;- TukeyHSD(aov_riqueza)\nres_tukey"
+  },
+  {
+    "objectID": "guias/guia_06/index.html#prueba-de-dunn-post-hoc-kruskal-wallis",
+    "href": "guias/guia_06/index.html#prueba-de-dunn-post-hoc-kruskal-wallis",
+    "title": "Guía 06",
+    "section": "6.2 Prueba de Dunn (post-hoc Kruskal-Wallis)",
+    "text": "6.2 Prueba de Dunn (post-hoc Kruskal-Wallis)\nres_dunn &lt;- dunn.test(df_hormigas$abundancia, df_hormigas$ambiente, method = \"bonferroni\")"
+  },
+  {
+    "objectID": "guias/guia_04/index.html",
+    "href": "guias/guia_04/index.html",
+    "title": "Guía 04",
+    "section": "",
+    "text": "A continuación veremos distintas formas de cargar datos dentro de nuestra sesión de R, utilizanso funciones base, cómo también las del paquete readr (incluido en el tidyverse).\n\n\ndatos_txt &lt;- read.table(\"data/datos.txt\", header = TRUE, sep = \"\\t\")\n\ndatos_01 &lt;- read.csv(\"data/datos1.csv\", header = TRUE, row.names = 1, sep = \";\", dec = \",\")\n\ndatos &lt;- read.csv2(\"data/datos.csv\", header = TRUE)\n\ndatos_02 &lt;- read.csv2(\"data/datos2.csv\", header = TRUE, na.strings = c(\"NA\", \"N/A\", \"\"))"
+  },
+  {
+    "objectID": "guias/guia_04/index.html#con-las-funciones-base",
+    "href": "guias/guia_04/index.html#con-las-funciones-base",
+    "title": "Guía 04",
+    "section": "",
+    "text": "datos_txt &lt;- read.table(\"data/datos.txt\", header = TRUE, sep = \"\\t\")\n\ndatos_01 &lt;- read.csv(\"data/datos1.csv\", header = TRUE, row.names = 1, sep = \";\", dec = \",\")\n\ndatos &lt;- read.csv2(\"data/datos.csv\", header = TRUE)\n\ndatos_02 &lt;- read.csv2(\"data/datos2.csv\", header = TRUE, na.strings = c(\"NA\", \"N/A\", \"\"))"
+  },
+  {
+    "objectID": "guias/guia_02/index.html",
+    "href": "guias/guia_02/index.html",
+    "title": "Guía 02",
+    "section": "",
+    "text": "En esta guía veremos errores comunes que nos podemos encontrar al programar en R. Los siguientes bloques de código poseen errores de distinto tipo (un error por bloque), nuestro trabajo será detectarlos y corregirlos, algunos ejercicios tendrán una pista y todos la solución que se pueden revelar si lo desean con un click."
+  },
+  {
+    "objectID": "guias/guia_02/index.html#problemas-con-paquetes-instalación-carga-o-conflicto",
+    "href": "guias/guia_02/index.html#problemas-con-paquetes-instalación-carga-o-conflicto",
+    "title": "Guía 02",
+    "section": "2.1 Problemas con paquetes: instalación, carga o conflicto",
+    "text": "2.1 Problemas con paquetes: instalación, carga o conflicto\nCargar varios paquetes que contienen funciones con el mismo nombre (como select(), filter(), summarize()), produce lo que se llama enmascaramiento de funciones (masking). Donde R toma la función de la última libreria cargada, esto puede producir comportamientos inesperados si no se le presta atención.\nDiagnostico (reemplazar “función” por el nombre de nuestra función)\n\nUsar ??función para buscar documentacion. Esto abre la ayuda en R mostrando todas las funciones con ese nombre en los paquetes instalados.\nUsar find(función). Muestra en qué paquete está disponible dicha función, el primer resutado es el usado por defecto.\nUsar conflicts() permite ver funciones enmascaradas. Devuelve una lista de de funciones con nombres duplicados.\n\nEn el caso de que queramos usar una función enmascarada o para evitar cualquier tipo de conflicto. Podemos definirla de forma explicita con paquete::función, lo que le indíca a R de que paquete sacar la función.\n# Ambas tienen una funcion llamada select()\nlibrary(dplyr)\nlibrary(MASS)\n\n# Muestra en que paquete esta cada select()\nfind(\"select\")\n\n# Muestra los conflictos\nconflicts()\n\n# Busca ayuda de la funcion select en todos los paquetes instalados\n??select\n\n# Llamar a select() de forma explicita\ndplyr::select(mtcars, mpg)"
+  },
+  {
+    "objectID": "guias/primeros_pasos/index.html",
+    "href": "guias/primeros_pasos/index.html",
+    "title": "Primeros pasos",
+    "section": "",
+    "text": "En esta guía se proporciona una explicación detallada y paso a paso para instalar y configurar R y RStudio en los sistemas operativos más comúnes: Windows, macOS y Linux.\nR es un leguaje de programación orientado al análisis estadístico y gráficos, y RStudio es un entorno de desarrollo integrado (IDE) que facilita su uso.\n\n\nAntes de comenzar, asegúrese de tener una conexión a internet estable y permisos de administrador en su equipo."
+  },
+  {
+    "objectID": "guias/primeros_pasos/index.html#requisitos-previos",
+    "href": "guias/primeros_pasos/index.html#requisitos-previos",
+    "title": "Primeros pasos",
+    "section": "",
+    "text": "Antes de comenzar, asegúrese de tener una conexión a internet estable y permisos de administrador en su equipo."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "1 Curso R",
+    "section": "",
+    "text": "1 Curso R"
+  },
+  {
     "objectID": "guias/guia_01/index.html",
     "href": "guias/guia_01/index.html",
     "title": "Guía 01",
@@ -56,24 +161,73 @@
     "text": "6.2 Histrograma\n# Histrograma de alturas de árboles\nhist(\n    alturas_arboles,\n    main = \"Distribución de alturas de Quercus robur\",\n    xlab = \"Altura (metros)\",\n    col = \"forestgreen\"\n)\n\nmain: título del gráfico.\nxlab: etiqueta del eje x.\ncol: color de las barras.\n\n\n\n\n\n\n\nTip\n\n\n\nUna vez tengan los gráficos pueden probar cambiar algunos valores como el título o los colores. Recuerden que los colores pueden usar nombres (ej. “pink”) o su valor hexadecimal (ej. #FFC0CB)."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "1 Curso R",
+    "objectID": "guias/guia_03/index.html",
+    "href": "guias/guia_03/index.html",
+    "title": "Guía 03",
     "section": "",
-    "text": "1 Curso R"
+    "text": "1 Vectores\nUn vector es la estructura más simple de R. Es un conjunto de valores del mismo tipo: todos numéricos, todos caracteres o todos lógicos.\nLos vectores son ideales para trabajar con una sola variable (una columan de datos, por ejemplo).\nsubfamilias &lt;- c(\"Myrmicinae\", \"Formicinae\", \"Ponerinae\", \"Dolichoderinae\")\n\nplantas &lt;- c(\"Fabaceae\", \"Solenaceae\", \"Asteraceaea\", \"Poaceae\")\n\nabundancia &lt;- c(34, 12, 45, 27)\n\ntemperaturas &lt;- c(22.5, 25.1, 27.0, 23.8)\n\nespecie_objetivo &lt;- c(TRUE, FALSE, TRUE, TRUE)\nLos vectores también puede tener elementos nombrados, por ejemplo\nabundancia ̣&lt;- c(Fabaceae = 34, Solenaceae = 12, Asteraceae = 45, Poaceae = 27)\n\n\n\n\n\n\nNota\n\n\n\nc() es la función para concatenar o agrupar elementos en un vector. También es posible concatenar dos vectores, por ejemplo en este caso: c(subfamilias, plantas).\n\n\n\n\n2 Matrices\nUna matriz es una tabla de dos dimensiones (filas y columnas), en la cual todos sus elementos deben ser del mismo tipo.\nabundancia_insectos &lt;- matrix(c(5, 3, 0, 8, 2, 6), nrow = 2, byrow = TRUE)\n\n# Asignar nombres a las columnas\ncolnames(abundancia_insectos) &lt;- c(\"Coleoptera\", \"Diptera\", \"Hymenoptera\")\n\n# Asignar nombres a las filas\nrownames(abundancia_insectos) &lt;- c(\"Sitio1\", \"Sitio2\")\n\nabundancia_insectos\n\nLa función matrix() crea una matriz con los datos definidos en nuestro vector.\nnrow = 2 la matriz tendrá dos filas.\nbyrow = TRUE los valores se asignaran por filas (de izquierda a derecha). Recordemos que el comportamiento por defecto de R es asignar los valores por columnas.\n\n\n\n\n\n\n\nImportante\n\n\n\nAl nombrar columnas o filas es importante que el vector con los nombres tenga la misma longitud (cantidad de elementos) que el número de columnas o filas en la matriz.\n\n\n\n\n3 Data frames\nLos data frames también son estructuras bidimensionales como las matrices, pero admiten diferentes tipos de datos por columna (números, texto, lógicos). Es la estructura más utilizada en análsis biológicos.\nCaracterísticas: - Columnas pueden tener diferentes tipos de datos. - Similar a una hoja de calculo. - Ideal para datos de campo.\nhormigas &lt;- data.frame(\n    especie = c(\"Pheidole sp1\", \"Camponotus sp1\", \"Linepithema sp1\"),\n    subfamilia = c(\"Myrmicinae\", \"Formicinae\", \"Dolichoderinae\"),\n    abundancia = c(34, 12, 45),\n    sitio = c(\"Bosque\", \"Pastizal\", \"Bosque\")\n)\nhormigas\n\n\n4 Listas\nLas listas son estructuras que pueden contener objetos de distintos tipos y tamaños. Se utilizan para almancenar información compleja y agrupada, como los resultados de un modelo estadístico o varios conjuntos de datos relacionados.\nCaracterísticas - Pueden contener vectores, matrices, data frames e inclusive otras listas. - Son muy flexibles - Se accende a los elementos mediante [[n]] (donde n es el número de índice) o con $ en el caso de que los elementos tengan nombre.\ndatos_campania &lt;- list(\n    fecha = \"2025-07-20\",\n    sitios = c(\"Sitio1\", \"Sitio2\", \"Sitio3\"),\n    especies_hormigas = hormigas,\n    abundancia_matrix = abund_insectos,\n    clima = data.frame(\n        sitio = c(\"Sitio1\", \"Sitio2\"),\n        Temp = c(23.5, 26.1),\n        Humedad = c(78, 81)\n    )\n)\nstr(datos_campania)\ndatos_campania\n\n\n\n\n\n\nTip\n\n\n\nIntenten acceder a solo uno de los elementos de la lista, por ejemplo datos_campania[[2]] para acceder al segundo elemento o datos_campania$sitios para acceder al elemento llamado “sitios”.\nPero ¿cómo accederiamos a solo una columna del data frame “clima” dentro de la lista?"
   },
   {
-    "objectID": "guias/primeros_pasos/index.html",
-    "href": "guias/primeros_pasos/index.html",
-    "title": "Primeros pasos",
+    "objectID": "guias/guia_05/index.html",
+    "href": "guias/guia_05/index.html",
+    "title": "Guía 05",
     "section": "",
-    "text": "En esta guía se proporciona una explicación detallada y paso a paso para instalar y configurar R y RStudio en los sistemas operativos más comúnes: Windows, macOS y Linux.\nR es un leguaje de programación orientado al análisis estadístico y gráficos, y RStudio es un entorno de desarrollo integrado (IDE) que facilita su uso.\n\n\nAntes de comenzar, asegúrese de tener una conexión a internet estable y permisos de administrador en su equipo."
+    "text": "1 Matriz de datos\n# Crear el data frame\ndatos &lt;- data.frame(\n  especie = c(\"Sp1\", \"Sp2\", \"Sp3\", \"Sp4\", \"Sp5\"),\n  bosque = c(10, 15, 20, 12, 18),\n  pastizal = c(5, 3, 8, 4, 6),\n  palmar = c(8, 10, 12, 6, 9)\n)\n\n# Ver estructura\ndatos\n\n\n2 Calcular medidas de tendencia central por tratamiento\n# Media por tratamiento\nmedia_bosque &lt;- mean(datos$bosque)\nmedia_pastizal &lt;- mean(datos$pastizal)\nmedia_palmar &lt;- mean(datos$palmar)\n\n# Mediana por tratamiento\nmediana_bosque &lt;- median(datos$bosque)\nmediana_pastizal &lt;- median(datos$pastizal)\nmediana_palmar &lt;- median(datos$palmar)\n\n# Moda (función personalizada)\nget_mode &lt;- function(v) {\n  uniqv &lt;- unique(v)\n  uniqv[which.max(tabulate(match(v, uniqv)))]\n}\n\nmoda_bosque &lt;- get_mode(datos$bosque)\nmoda_pastizal &lt;- get_mode(datos$pastizal)\nmoda_palmar &lt;- get_mode(datos$palmar)\n\n\n3 Calcular medidas de dispersión por tratamiento\n# Rango\nrango_bosque &lt;- max(datos$bosque) - min(datos$bosque)\n\n# Varianza\nvar_bosque &lt;- var(datos$bosque)\n\n# Desviación estandar\nsd_bosque &lt;- sd(datos$bosque)\n\n# Rango intercuartil (IQR)\niqr_bosque &lt;- IQR(datos$bosque)\n\n\n4 Calcular medidas de posición or tratamiento\n# Cuantiles\nq1_bosque &lt;- quantile(datos$bosque, probs = 0.25)\nq3_bosque &lt;- quantile(datos$bosque, probs = 0.75)\n\n# Mínimo y máximo\nmin_bosque &lt;- min(datos$bosque)\nmax_bosque &lt;- max(datos$bosque)\n# O también\nmin_max_bosque &lt;- range(datos$bosque)\n\n\n5 Función para calcular todas las estadísticas\nestadisticas &lt;- function(x) {\n  c(\n    media = mean(x),\n    mediana = median(x),\n    moda = get_mode(x),\n    min = min(x),\n    max = max(x),\n    rango = max(x) - min(x),\n    varianza = var(x),\n    SD = sd(x),\n    Q1 = quantile(x, 0.25),\n    Q3 = quantile(x, 0.75),\n    IQR = IQR(x)\n  )\n}\n\n\n6 Generación de tabla resumen\nCorrer la función manualmente para cada columna no es muy eficiente, y menos aun si nuestra tabla tiene muchas columnas. Para aplicar una misma función a todas las columnas de una tabla podemos usar sapply().\nresumen &lt;- sapply(datos[, -1], estadisticas)\ntabla_resumen &lt;- as.data.frame(t(resumen))\n\ndatos[, -1] excluye la primer columna (especie)\nsapply() aplica la función estadisticas a cada columna.\nt() transpone la matriz\nas.data.frame() convierte la matriz en un data frame.\n\n\n\n7 Guarda los resultados\n# Ver tabla\ntabla_resumen\n\n# Guardar como csv\nwrite.csv(tabla_resumen, \"output/tables/resumen_estadistico.csv\", row.names = TRUE)"
   },
   {
-    "objectID": "guias/primeros_pasos/index.html#requisitos-previos",
-    "href": "guias/primeros_pasos/index.html#requisitos-previos",
-    "title": "Primeros pasos",
+    "objectID": "guias/guia_07/index.html",
+    "href": "guias/guia_07/index.html",
+    "title": "Guía 07",
     "section": "",
-    "text": "Antes de comenzar, asegúrese de tener una conexión a internet estable y permisos de administrador en su equipo."
+    "text": "# Instalación (correr solamente una vez en caso de no tener los paquetes)\ninstall.packages(\"ggthemes\")\ninstall.packages(\"ggsci\")\ninstall.packages(\"ggpubr\")\ninstall.packages(\"gapminder\")\ninstall.packages(\"viridis\")\ninstall.packages(\"RColorBrewer\")\n\n# Carga de librerias\nlibrary(tidyverse)\nlibrary(ggthemes)\nlibrary(ggsci)\nlibrary(ggpubr)\nlibrary(gapminder)\nlibrary(viridis)\nlibrary(RColorBrewer)"
+  },
+  {
+    "objectID": "guias/guia_07/index.html#gráficos-base-personalizados",
+    "href": "guias/guia_07/index.html#gráficos-base-personalizados",
+    "title": "Guía 07",
+    "section": "3.1 Gráficos base personalizados",
+    "text": "3.1 Gráficos base personalizados\n# Histrograma\nplot(\n  ant_traits$BodyLenght_mm,\n  col = \"#74C9BC\", # Color de relleno\n  border = \"blue\", # Color del borde\n  main = \"Distribución de la longitud corporal\" # Título\n  xlab = \"Longitud corporal (mm)\", # Etiquera eje x\n  ylba = \"Conteo (frecuencias)\" # Etiqueta eje y\n)\n\n# Gráfico de dispersión\nplot(\n  ant_traits$BodyLenght_mm, ants_traits$HeadWidth_mm,\n  col = \"#C04F22\", # color de los puntos\n  pch = 16, # Forma del punto (circulo relleno)\n  cex = 1.15 # Tamaño del punto (1.15 veces el tamaño normal)\n  main = \"Relación longitud corporal - ancho de la cabeza\", # Título\n  xlab = \"Longitud corporal (mm)\", # Etiqueta eje x\n  ylab = \"Ancho de cabeza (mm)\" # Etiqueta eje y\n  )\n  # Agrega línea de regresión\n  abline(lm(HeadWidth_mm ~ BodyLenght_mm, ants_traits), col = \"gold4\")"
+  },
+  {
+    "objectID": "guias/guia_07/index.html#boxplot",
+    "href": "guias/guia_07/index.html#boxplot",
+    "title": "Guía 07",
+    "section": "4.1 Boxplot",
+    "text": "4.1 Boxplot\nggplot(ants_traits, aes(x = StingerPresence, y = Abundance)) +\n  geom_boxplot()"
+  },
+  {
+    "objectID": "guias/guia_07/index.html#histrograma-densidad-y-gráfico-de-puntos",
+    "href": "guias/guia_07/index.html#histrograma-densidad-y-gráfico-de-puntos",
+    "title": "Guía 07",
+    "section": "4.2 Histrograma, densidad, y gráfico de puntos",
+    "text": "4.2 Histrograma, densidad, y gráfico de puntos\n# Histograma\nggplot(ants_traits, aes(x = Abundance)) +\n  geom_histrogram()\n\n# Grágfico de densidad\nggplot(ants_traits, aes(x = Abundance)) +\n  geom_density()\n\n# Gráfico de puntos\nggplot(ants_traits, aes(x = Abundance)) +\n  geom_dotplot()"
+  },
+  {
+    "objectID": "guias/guia_07/index.html#gráficos-de-barras",
+    "href": "guias/guia_07/index.html#gráficos-de-barras",
+    "title": "Guía 07",
+    "section": "4.3 Gráficos de barras",
+    "text": "4.3 Gráficos de barras\n# Con una variable\nggplot(ant_traits, aes(x = Habitat)) +\n  geom_bar()\n\n# Con una variable continua y una categórica\nggplot(ant_traits, aes(x = Habitat, y = FoodItems)) +\n  geom_bar(stat = \"identity\")\n\nggplot(ant_traits, aes(x = Habitat, y = Abundance)) +\n  geom_col()"
+  },
+  {
+    "objectID": "guias/guia_07/index.html#boxplot-y-gráfico-de-violin",
+    "href": "guias/guia_07/index.html#boxplot-y-gráfico-de-violin",
+    "title": "Guía 07",
+    "section": "4.4 Boxplot Y gráfico de violin",
+    "text": "4.4 Boxplot Y gráfico de violin\n# Boxplot\nggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +\n  geom_boxplot()\n\n# Gráfico de violin\nggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +\n  geom_violin()"
+  },
+  {
+    "objectID": "guias/guia_07/index.html#gráficos-de-puntos",
+    "href": "guias/guia_07/index.html#gráficos-de-puntos",
+    "title": "Guía 07",
+    "section": "4.5 Gráficos de puntos",
+    "text": "4.5 Gráficos de puntos\n# Gráfico de puntos\nggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +\n  geom_points()\n\n# Gráfico de puntos con línea de regresión\nggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +\n  geom_points() +\n  geom_smooth(stat = \"lm\")"
+  },
+  {
+    "objectID": "guias/guia_07/index.html#es-posible-combinar-gráficos",
+    "href": "guias/guia_07/index.html#es-posible-combinar-gráficos",
+    "title": "Guía 07",
+    "section": "4.6 Es posible combinar gráficos",
+    "text": "4.6 Es posible combinar gráficos\nggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +\n  geom_violin() +\n  geom_point()"
   }
 ]

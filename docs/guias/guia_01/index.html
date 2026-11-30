@@ -78,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c2b08e7e9e4d0725d7c99c9a799ba6e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-351285e4f36a746a233153dc098ffc69.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-43e1bcf49b483aa514e55d0b3aa788e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -218,10 +218,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="asignación-de-variables" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Asignación de variables</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Número de especies de aves observadas en tres sitios diferentes</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>aves_sitioA <span class="ot">&lt;-</span> <span class="dv">25</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>aves_sitioB <span class="ot">&lt;-</span> <span class="dv">18</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>aves_sitioC <span class="ot">&lt;-</span> <span class="dv">32</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># Número de especies de aves observadas en tres sitios diferentes</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>aves_sitioA <span class="ot">&lt;-</span> <span class="dv">25</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>aves_sitioB <span class="ot">&lt;-</span> <span class="dv">18</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>aves_sitioC <span class="ot">&lt;-</span> <span class="dv">32</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -243,26 +243,26 @@ Nota
 <h1 data-number="2"><span class="header-section-number">2</span> Operaciones aritméticas básicas</h1>
 <section id="suma" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="suma"><span class="header-section-number">2.1</span> Suma</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Total de aves observadas</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>total_aves <span class="ot">&lt;-</span> aves_sitioA <span class="sc">+</span> aves_sitioB <span class="sc">+</span> aves_sitioC</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>total_aves</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># Total de aves observadas</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>total_aves <span class="ot">&lt;-</span> aves_sitioA <span class="sc">+</span> aves_sitioB <span class="sc">+</span> aves_sitioC</span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>total_aves</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Aquí sumamos los valores de las tres variables definidas previamente. Al ejecutar el nombre de una variable, <code>total_aves</code> en este caso, R imprime su valor en la consola.</p>
 </section>
 <section id="resta" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="resta"><span class="header-section-number">2.2</span> Resta</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Diferencia entre el sitio con más y menos aves</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>diferencia <span class="ot">&lt;-</span> aves_sitioC <span class="sc">-</span> aves_sitioB</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>diferencia</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co"># Diferencia entre el sitio con más y menos aves</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>diferencia <span class="ot">&lt;-</span> aves_sitioC <span class="sc">-</span> aves_sitioB</span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>diferencia</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Restamos el conteo menor (sitio B) del mayor (sitio C)</p>
 </section>
 </section>
 <section id="vectores" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Vectores</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Altura (en metros) de 5 árboles de la especie Quercus robur</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>alturas_arboles <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">12.5</span>, <span class="fl">15.3</span>, <span class="fl">9.8</span>, <span class="fl">17.2</span>, <span class="fl">14.6</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Peso en kilos de 6 ejemplares de lobo ibérico</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>pesos_lobos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">28</span>, <span class="dv">41</span>, <span class="dv">36</span>, <span class="dv">39</span>, <span class="dv">32</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co"># Altura (en metros) de 5 árboles de la especie Quercus robur</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>alturas_arboles <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">12.5</span>, <span class="fl">15.3</span>, <span class="fl">9.8</span>, <span class="fl">17.2</span>, <span class="fl">14.6</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a><span class="co"># Peso en kilos de 6 ejemplares de lobo ibérico</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>pesos_lobos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">28</span>, <span class="dv">41</span>, <span class="dv">36</span>, <span class="dv">39</span>, <span class="dv">32</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Creamos dos vectores numéricos mediante la función <code>c()</code> (combine).</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -280,9 +280,9 @@ Importante
 </section>
 <section id="calcular-la-media-y-máximo" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Calcular la media y máximo</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(altura_arboles)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(pesos_lobos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">mean</span>(altura_arboles)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="fu">max</span>(pesos_lobos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -301,12 +301,12 @@ Nota
 <section id="data-frames" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Data frames</h1>
 <p>A continución vamos a crear un data frame con un inventario de especies.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>inventario <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">especie =</span> <span class="fu">c</span>(<span class="st">"Quercus ilex"</span>, <span class="st">"Lynx pardinus"</span>, <span class="st">"Pinus sylvestris"</span>, <span class="st">"Ursus arctos"</span>),</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">tipo =</span> <span class="fu">c</span>(<span class="st">"flora"</span>, <span class="st">"fauna"</span>, <span class="st">"flora"</span>, <span class="st">"fauna"</span>),</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">cantidad =</span> <span class="fu">c</span>(<span class="dv">150</span>, <span class="dv">12</span>, <span class="dv">89</span>, <span class="dv">5</span>),</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">protegida =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>inventario <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>    <span class="at">especie =</span> <span class="fu">c</span>(<span class="st">"Quercus ilex"</span>, <span class="st">"Lynx pardinus"</span>, <span class="st">"Pinus sylvestris"</span>, <span class="st">"Ursus arctos"</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>    <span class="at">tipo =</span> <span class="fu">c</span>(<span class="st">"flora"</span>, <span class="st">"fauna"</span>, <span class="st">"flora"</span>, <span class="st">"fauna"</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>    <span class="at">cantidad =</span> <span class="fu">c</span>(<span class="dv">150</span>, <span class="dv">12</span>, <span class="dv">89</span>, <span class="dv">5</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>    <span class="at">protegida =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Esto crea un data frame con cuatro columnas o variables</p>
 <ul>
 <li>“especie” y “tipo”, de tipo caracter.</li>
@@ -341,19 +341,19 @@ Importante
 </div>
 <section id="visualizar-la-tabla" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="visualizar-la-tabla"><span class="header-section-number">5.1</span> Visualizar la tabla</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ver la tabla completa en la consola</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>inventario</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Ver la tabla en una pestaña</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(inventario)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co"># Ver la tabla completa en la consola</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>inventario</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="co"># Ver la tabla en una pestaña</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="fu">View</span>(inventario)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="visualizar-una-sola-columna" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="visualizar-una-sola-columna"><span class="header-section-number">5.2</span> Visualizar una sola columna</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ver la primer columa del data frame</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>inventario[<span class="dv">1</span>]</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Ver la columna llamada "especie"</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>inventario<span class="sc">$</span>especie</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="co"># Ver la primer columa del data frame</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>inventario[<span class="dv">1</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="co"># Ver la columna llamada "especie"</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>inventario<span class="sc">$</span>especie</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -371,11 +371,11 @@ Nota
 <section id="operaciones-sobre-una-columna" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="operaciones-sobre-una-columna"><span class="header-section-number">5.3</span> Operaciones sobre una columna</h2>
 <p>Utilizando lo anterior podemos realizar operaciones sobre una columan como si fueran un vector.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cantidad total de individuos registrados</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(inventario<span class="sc">$</span>cantidad)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Porcentaje de especies protegidas</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(inventario<span class="sc">$</span>protegida) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co"># Cantidad total de individuos registrados</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="fu">sum</span>(inventario<span class="sc">$</span>cantidad)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a><span class="co"># Porcentaje de especies protegidas</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="fu">mean</span>(inventario<span class="sc">$</span>protegida) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -396,15 +396,15 @@ Nota
 <p>A continuación crearemos gráficos utilizando los gráficos base de R.</p>
 <section id="gráfico-de-barras" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="gráfico-de-barras"><span class="header-section-number">6.1</span> Gráfico de barras</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gráficos de barras: Cantidad por especie</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    inventario<span class="sc">$</span>cantidad,</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names.arg =</span> inventario<span class="sc">$</span>especie,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">main =</span> <span class="st">"Individuos por especie"</span>,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">ylab =</span> <span class="st">"Cantidad"</span>,</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"darkgreen"</span>, <span class="st">"red3"</span>, <span class="st">"darkgreen"</span>, <span class="st">"red3"</span>),</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">las =</span> <span class="dv">2</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co"># Gráficos de barras: Cantidad por especie</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="fu">barplot</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>    inventario<span class="sc">$</span>cantidad,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>    <span class="at">names.arg =</span> inventario<span class="sc">$</span>especie,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>    <span class="at">main =</span> <span class="st">"Individuos por especie"</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>    <span class="at">ylab =</span> <span class="st">"Cantidad"</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>    <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"darkgreen"</span>, <span class="st">"red3"</span>, <span class="st">"darkgreen"</span>, <span class="st">"red3"</span>),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>    <span class="at">las =</span> <span class="dv">2</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong>Primer argumento</strong>: valores de las barras (eje y).</li>
 <li><strong>names.arg</strong>: etiquetas para las barras (eje x).</li>
@@ -416,13 +416,13 @@ Nota
 </section>
 <section id="histrograma" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="histrograma"><span class="header-section-number">6.2</span> Histrograma</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Histrograma de alturas de árboles</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    alturas_arboles,</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">main =</span> <span class="st">"Distribución de alturas de Quercus robur"</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">xlab =</span> <span class="st">"Altura (metros)"</span>,</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">"forestgreen"</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="co"># Histrograma de alturas de árboles</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a><span class="fu">hist</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>    alturas_arboles,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>    <span class="at">main =</span> <span class="st">"Distribución de alturas de Quercus robur"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>    <span class="at">xlab =</span> <span class="st">"Altura (metros)"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a>    <span class="at">col =</span> <span class="st">"forestgreen"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong>main</strong>: título del gráfico.</li>
 <li><strong>xlab</strong>: etiqueta del eje x.</li>
