@@ -67,7 +67,7 @@ La tabla "datos" deberia mostrar unicamente los valores mayores a 25. Prestar at
 :::
 
 ::: {.callout-warning title="Solución" collapse="true"}
-Falta el simbolo de tuberia (`|>`) en la línea 11
+Falta el simbolo de tuberia (`|>`) en la línea 11 y "riqueza" en la función select.
 
 ```r
 # Librerias
@@ -80,7 +80,7 @@ datos <- data.frame(
 )
 
 datos |>
-  select(especies) |>
+  select(especies, riqueza) |>
   filter(riqueza > 25)
 datos
 ```
