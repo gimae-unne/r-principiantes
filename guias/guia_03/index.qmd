@@ -54,6 +54,10 @@ abundancia_insectos
 Al nombrar columnas o filas es importante que el vector con los nombres tenga la misma longitud (cantidad de elementos) que el número de columnas o filas en la matriz.
 :::
 
+::: {.callout-tip}
+Intenten crear una matriz con dos columnas utilizando los vectores `abundancia` y `temperatura` que creamos al principio, teniendo una columna para la abundancia y otra para la temperatura.
+:::
+
 # Data frames
 
 Los data frames también son estructuras bidimensionales como las matrices, pero **admiten diferentes tipos de datos** por columna (números, texto, lógicos). Es la estructura más utilizada en análsis biológicos.
@@ -72,6 +76,10 @@ hormigas <- data.frame(
 )
 hormigas
 ```
+
+::: {.callout-tip}
+Intenten crear un data frame utilizando los vectores que creamos al principio de esta guía.
+:::
 
 # Listas
 
