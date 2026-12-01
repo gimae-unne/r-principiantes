@@ -11,7 +11,7 @@ Los vectores son ideales para trabajar con una sola variable (una columan de dat
 ```r
 subfamilias <- c("Myrmicinae", "Formicinae", "Ponerinae", "Dolichoderinae")
 
-plantas <- c("Fabaceae", "Solenaceae", "Asteraceaea", "Poaceae")
+plantas <- c("Fabaceae", "Solenaceae", "Asteraceae", "Poaceae")
 
 abundancia <- c(34, 12, 45, 27)
 
