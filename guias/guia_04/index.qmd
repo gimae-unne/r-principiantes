@@ -4,18 +4,33 @@ title: "Guía 04"
 
 # Carga de datos
 
-A continuación veremos distintas formas de cargar datos dentro de nuestra sesión de R, utilizanso funciones base, cómo también las del paquete `readr` (incluido en el tidyverse).
+A continuación veremos distintas formas de cargar datos dentro de nuestra sesión de R, utilizando funciones base.
 
 ## Con las funciones base
+
+Reemplazar `___` en la dirección por la carpeta donde tienen guardados los datos. Por ejemplo `data`.
+
 ```r
-datos_txt <- read.table("data/datos.txt", header = TRUE, sep = "\t")
+datos_txt <- read.table("___/datost.txt", header = TRUE, sep = "\t")
 
-datos_01 <- read.csv("data/datos1.csv", header = TRUE, row.names = 1, sep = ";", dec = ",")
+datos <- read.csv2("___/datos.csv", header = TRUE)
 
-datos <- read.csv2("data/datos.csv", header = TRUE)
-
-datos_02 <- read.csv2("data/datos2.csv", header = TRUE, na.strings = c("NA", "N/A", ""))
+datos_02 <- read.csv2(
+  "___/datos2.csv",
+  header = TRUE,
+  na.strings = c("NA", "N/A", "")
+)
 ```
+
+- `header = TRUE` indica a R que toma la primer fila de nuestros datos como títulos de columna.
+- `row.names = 1` indica a R que utilice la primer columna como nombres de fila.
+- `dec = ` nos permite definir el separador decimal.
+- `sep =` define el separados de columnas.
+- `na.strigns =` nos permite definir que tomará R como valores `NA`.
+
+::: {.callout-note}
+`read.table()` es la fución "base" para la carga de datos, `read.csv()` y `read.csv2()` son variaciones de esta con distintos parámetros por defecto.
+:::
 
 # Manipulación de datos
 
@@ -23,21 +38,26 @@ datos_02 <- read.csv2("data/datos2.csv", header = TRUE, na.strings = c("NA", "N/
 abundancia_ec <- datos |>
   filter(estado_conservacion != "" & !is.na(estado_conservacion)) |>
   group_by(estado_conservacion, especie) |>
-  summarise(ABUNDANCIA = sum(abundancia), .groups = "drop") |>
+  summarise(ABUNDANCIA = sum(abundancia)) |>
   pivot_wider(
     names_from = estado_conservacion,
     values_from = ABUNDANCIA,
     values_fill = 0
   ) |>
   column_to_rownames("especie")
+head(abundancia_ec)
 ```
 
 - `group_by()` crea grupos únicos por estado de conservacion y especie.
 - `summarise()` calcula la abundancia por grupo.
-- `.groups = "drop"` elimina la estructura de grupos despues del cálculo.
 - `pivot_wider()` convierte los estados de conservación en columnas (transforma la tabla larga en una tabla ancha).
 - `values_fill = 0` reemplaza NAs con ceros.
 - `column_to_rownames()` convierte nombres de especies en identificadores de filas.
+
+::: {.callout-tip}
+Intenten crear una tabla donde unicamente se muestren los datos de estado de conservación "ECB". Y otra donde se muestren unicamentes los de la subfamilia "Myrmicinae". Y en esta última ¿cómo agrego la columna subfamilia al resultado?
+:::
+
 
 # Convertir datos de abundancia en datos de incidencia (presencia/ausencia)
 
@@ -53,14 +73,21 @@ library(vegan)
 matriz_incidencia_vg <- decostand(abundancia, method = "pa")
 ```
 
+::: {.callout-note}
+Si no tienen instalado el paquete `vegan` lo pueden instalar con `install.packages("vegan")`
+:::
+
+
 # Guardado de datos
+
+Reemplacen `___` por su carpeta de salida, por ejemplo `output/tables` o `output`.
 
 ```r
 # Con la función base
-write.csv(abundancia_ec, file = "output/tables/abundancia_estado_conservacion.csv", row.names = FALSE)
+write.csv(abundancia_ec, file = "___/abundancia_estado_conservacion.csv", row.names = FALSE)
 
 # Con la libreria readr (tidyverse)
-write_csv(abundancia_ec, file = "output/tables/abundancia_estado_conservacion.csv")
+write_csv(abundancia_ec, file = "___/abundancia_estado_conservacion.csv")
 ```
 
 Lo anterior es util para guardar tablas, pero ¿que pasa si queremos guardar un objeto completo? Como una lista por ejemplo. En ese caso podemos guardarlo como un archivo `RDS` (propio de R).
@@ -74,17 +101,15 @@ tablas <- list(
 )
 
 # Guardar un archivo RDS
-saveRDS(tablas, "data/output/abund_incidencia.rds")
+saveRDS(tablas, "___/abund_incidencia.rds")
 
 # Y para cargarlo
-tablas <- readRDS("data/output/abund_incidencia.rds")
+tablas <- readRDS("___/abund_incidencia.rds")
 
 # Tambien podemos hacerlo con funciones de readr
 # Para guardar
-write_rds(tablas, "data/output/abund_incidencia.rds")
+write_rds(tablas, "___/abund_incidencia.rds")
 
 # Para cargarlo
-tablas <- read_rds("data/output/abund_incidencia.rds")
+tablas <- read_rds("___/abund_incidencia.rds")
 ```
-
-
