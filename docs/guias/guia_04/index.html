@@ -223,16 +223,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="carga-de-datos" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Carga de datos</h1>
-<p>A continuación veremos distintas formas de cargar datos dentro de nuestra sesión de R, utilizanso funciones base, cómo también las del paquete <code>readr</code> (incluido en el tidyverse).</p>
+<p>A continuación veremos distintas formas de cargar datos dentro de nuestra sesión de R, utilizando funciones base.</p>
 <section id="con-las-funciones-base" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="con-las-funciones-base"><span class="header-section-number">1.1</span> Con las funciones base</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>datos_txt <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"data/datos.txt"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>)</span>
+<p>Reemplazar <code>___</code> en la dirección por la carpeta donde tienen guardados los datos. Por ejemplo <code>data</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>datos_txt <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"___/datost.txt"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">sep =</span> <span class="st">"</span><span class="sc">\t</span><span class="st">"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-label="2"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>datos_01 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/datos1.csv"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">sep =</span> <span class="st">";"</span>, <span class="at">dec =</span> <span class="st">","</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>datos <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="st">"___/datos.csv"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>datos <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="st">"data/datos.csv"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>datos_02 <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="st">"data/datos2.csv"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">"N/A"</span>, <span class="st">""</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>datos_02 <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>  <span class="st">"___/datos2.csv"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>  <span class="at">header =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>  <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">"N/A"</span>, <span class="st">""</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>header = TRUE</code> indica a R que toma la primer fila de nuestros datos como títulos de columna.</li>
+<li><code>row.names = 1</code> indica a R que utilice la primer columna como nombres de fila.</li>
+<li><code>dec =</code> nos permite definir el separador decimal.</li>
+<li><code>sep =</code> define el separados de columnas.</li>
+<li><code>na.strigns =</code> nos permite definir que tomará R como valores <code>NA</code>.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>read.table()</code> es la fución “base” para la carga de datos, <code>read.csv()</code> y <code>read.csv2()</code> son variaciones de esta con distintos parámetros por defecto.</p>
+</div>
+</div>
 </section>
 </section>
 <section id="manipulación-de-datos" class="level1" data-number="2">
@@ -240,21 +263,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>abundancia_ec <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="fu">filter</span>(estado_conservacion <span class="sc">!=</span> <span class="st">""</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(estado_conservacion)) <span class="sc">|&gt;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="fu">group_by</span>(estado_conservacion, especie) <span class="sc">|&gt;</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="fu">summarise</span>(<span class="at">ABUNDANCIA =</span> <span class="fu">sum</span>(abundancia), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="fu">summarise</span>(<span class="at">ABUNDANCIA =</span> <span class="fu">sum</span>(abundancia)) <span class="sc">|&gt;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>  <span class="fu">pivot_wider</span>(</span>
 <span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>    <span class="at">names_from =</span> estado_conservacion,</span>
 <span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>    <span class="at">values_from =</span> ABUNDANCIA,</span>
 <span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>    <span class="at">values_fill =</span> <span class="dv">0</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>  <span class="fu">column_to_rownames</span>(<span class="st">"especie"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>  <span class="fu">column_to_rownames</span>(<span class="st">"especie"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a><span class="fu">head</span>(abundancia_ec)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>group_by()</code> crea grupos únicos por estado de conservacion y especie.</li>
 <li><code>summarise()</code> calcula la abundancia por grupo.</li>
-<li><code>.groups = "drop"</code> elimina la estructura de grupos despues del cálculo.</li>
 <li><code>pivot_wider()</code> convierte los estados de conservación en columnas (transforma la tabla larga en una tabla ancha).</li>
 <li><code>values_fill = 0</code> reemplaza NAs con ceros.</li>
 <li><code>column_to_rownames()</code> convierte nombres de especies en identificadores de filas.</li>
 </ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Intenten crear una tabla donde unicamente se muestren los datos de estado de conservación “ECB”. Y otra donde se muestren unicamentes los de la subfamilia “Myrmicinae”. Y en esta última ¿cómo agrego la columna subfamilia al resultado?</p>
+</div>
+</div>
 </section>
 <section id="convertir-datos-de-abundancia-en-datos-de-incidencia-presenciaausencia" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Convertir datos de abundancia en datos de incidencia (presencia/ausencia)</h1>
@@ -266,14 +302,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="fu">library</span>(vegan)</span>
 <span id="cb3-6"><a href="#cb3-6" aria-label="6"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>matriz_incidencia_vg <span class="ot">&lt;-</span> <span class="fu">decostand</span>(abundancia, <span class="at">method =</span> <span class="st">"pa"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si no tienen instalado el paquete <code>vegan</code> lo pueden instalar con <code>install.packages("vegan")</code></p>
+</div>
+</div>
 </section>
 <section id="guardado-de-datos" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Guardado de datos</h1>
+<p>Reemplacen <code>___</code> por su carpeta de salida, por ejemplo <code>output/tables</code> o <code>output</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co"># Con la función base</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="fu">write.csv</span>(abundancia_ec, <span class="at">file =</span> <span class="st">"output/tables/abundancia_estado_conservacion.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="fu">write.csv</span>(abundancia_ec, <span class="at">file =</span> <span class="st">"___/abundancia_estado_conservacion.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-label="3"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-label="4"></a><span class="co"># Con la libreria readr (tidyverse)</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a><span class="fu">write_csv</span>(abundancia_ec, <span class="at">file =</span> <span class="st">"output/tables/abundancia_estado_conservacion.csv"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a><span class="fu">write_csv</span>(abundancia_ec, <span class="at">file =</span> <span class="st">"___/abundancia_estado_conservacion.csv"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Lo anterior es util para guardar tablas, pero ¿que pasa si queremos guardar un objeto completo? Como una lista por ejemplo. En ese caso podemos guardarlo como un archivo <code>RDS</code> (propio de R).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># Vamos a crear una lista con la tabla de abundancia e incidencia primero</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-label="2"></a></span>
@@ -283,17 +333,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>)</span>
 <span id="cb5-7"><a href="#cb5-7" aria-label="7"></a></span>
 <span id="cb5-8"><a href="#cb5-8" aria-label="8"></a><span class="co"># Guardar un archivo RDS</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a><span class="fu">saveRDS</span>(tablas, <span class="st">"data/output/abund_incidencia.rds"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a><span class="fu">saveRDS</span>(tablas, <span class="st">"___/abund_incidencia.rds"</span>)</span>
 <span id="cb5-10"><a href="#cb5-10" aria-label="10"></a></span>
 <span id="cb5-11"><a href="#cb5-11" aria-label="11"></a><span class="co"># Y para cargarlo</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>tablas <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"data/output/abund_incidencia.rds"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>tablas <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"___/abund_incidencia.rds"</span>)</span>
 <span id="cb5-13"><a href="#cb5-13" aria-label="13"></a></span>
 <span id="cb5-14"><a href="#cb5-14" aria-label="14"></a><span class="co"># Tambien podemos hacerlo con funciones de readr</span></span>
 <span id="cb5-15"><a href="#cb5-15" aria-label="15"></a><span class="co"># Para guardar</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-label="16"></a><span class="fu">write_rds</span>(tablas, <span class="st">"data/output/abund_incidencia.rds"</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-label="16"></a><span class="fu">write_rds</span>(tablas, <span class="st">"___/abund_incidencia.rds"</span>)</span>
 <span id="cb5-17"><a href="#cb5-17" aria-label="17"></a></span>
 <span id="cb5-18"><a href="#cb5-18" aria-label="18"></a><span class="co"># Para cargarlo</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-label="19"></a>tablas <span class="ot">&lt;-</span> <span class="fu">read_rds</span>(<span class="st">"data/output/abund_incidencia.rds"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-19"><a href="#cb5-19" aria-label="19"></a>tablas <span class="ot">&lt;-</span> <span class="fu">read_rds</span>(<span class="st">"___/abund_incidencia.rds"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
