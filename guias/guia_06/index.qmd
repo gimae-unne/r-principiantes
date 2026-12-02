@@ -10,6 +10,7 @@ Anteriormente estabamos cargando los paquetes cuando los necesitabamos en el scr
 # Paquetes
 library(tidyverse)
 library(dunn.test)
+library(rstatix)
 ```
 
 ::: {.callout-note}
@@ -80,7 +81,8 @@ res_mw_test <- wilcox.test(nivel_anticuerpo ~ grupo, data = df_mann_whitney, exa
 res_mw_test
 
 # Tamaño del efecto
-r_rank_biserial <- rank_biserial(nivel_anticuerpo ~ grupo, data = df_mann_whitney)
+mw_effsize <- wilcox_effsize(nivel_anticuerpo ~ grupo, data = df_mann_whitney)
+mw_effsize
 ```
 
 # ¿Y si hay más de dos grupos?
