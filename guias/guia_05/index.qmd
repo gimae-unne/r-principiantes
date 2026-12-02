@@ -96,7 +96,7 @@ moda_palmar <- get_mode(datos$palmar)
 
 El siguiente fragmento de código oculto, **no los expandan aún**, es una funcion que toma como entrada un vector (o columna) y calcula todos estadisticos vistos hasta ahora. Dandonos como resultado un vector con nombres, donde cada elemento es un estadístico. Antes de verla, vamos a intentar crearla juntos desde cero. También tienen una pista con una función que calcula solo un estadistico
 
-::: {.callout-tip ollapse="true" title="Pista"}
+::: {.callout-tip collapse="true" title="Pista"}
 
 ```r
 estadisticas <- function(x) {

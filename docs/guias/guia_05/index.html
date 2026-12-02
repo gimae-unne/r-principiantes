@@ -319,21 +319,24 @@ Tip
 <span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>moda_pastizal <span class="ot">&lt;-</span> <span class="fu">get_mode</span>(datos<span class="sc">$</span>pastizal)</span>
 <span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>moda_palmar <span class="ot">&lt;-</span> <span class="fu">get_mode</span>(datos<span class="sc">$</span>palmar)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El siguiente fragmento de código oculto, <strong>no los expandan aún</strong>, es una funcion que toma como entrada un vector (o columna) y calcula todos estadisticos vistos hasta ahora. Dandonos como resultado un vector con nombres, donde cada elemento es un estadístico. Antes de verla, vamos a intentar crearla juntos desde cero. También tienen una pista con una función que calcula solo un estadistico</p>
-<div class="callout callout-style-default callout-tip callout-titled" data-ollapse="true">
-<div class="callout-header d-flex align-content-center">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
 <span class="screen-reader-only">Tip</span>Pista
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>estadisticas <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
 <span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>  <span class="fu">c</span>(</span>
 <span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>    <span class="at">media =</span> <span class="fu">mean</span>(x)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>  )</span>
 <span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
