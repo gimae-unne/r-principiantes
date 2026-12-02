@@ -7,10 +7,10 @@ title: "Guía 05"
 ```r
 # Crear el data frame
 datos <- data.frame(
-  especie = c("Sp1", "Sp2", "Sp3", "Sp4", "Sp5"),
-  bosque = c(10, 15, 20, 12, 18),
-  pastizal = c(5, 3, 8, 4, 6),
-  palmar = c(8, 10, 12, 6, 9)
+  especie = c("Sp1", "Sp2", "Sp3", "Sp4", "Sp5", "Sp6"),
+  bosque = c(10, 15, 20, 12, 15, 18),
+  pastizal = c(5, 3, 8, 4, 5, 8),
+  palmar = c(8, 10, 12, 6, 9, 10)
 )
 
 # Ver estructura
@@ -89,9 +89,9 @@ get_modes <- function(x) {
   ux[tab == max(tab)]
 }
 
-moda_bosque <- get_mode(datos$bosque)
-moda_pastizal <- get_mode(datos$pastizal)
-moda_palmar <- get_mode(datos$palmar)
+moda_bosque <- get_modes(datos$bosque)
+moda_pastizal <- get_modes(datos$pastizal)
+moda_palmar <- get_modes(datos$palmar)
 ```
 
 El siguiente fragmento de código oculto, **no los expandan aún**, es una funcion que toma como entrada un vector (o columna) y calcula todos estadisticos vistos hasta ahora. Dandonos como resultado un vector con nombres, donde cada elemento es un estadístico. Antes de verla, vamos a intentar crearla juntos desde cero. También tienen una pista con una función que calcula solo un estadistico
@@ -115,7 +115,7 @@ estadisticas <- function(x) {
   c(
     media = mean(x),
     mediana = median(x),
-    moda = get_mode(x),
+    moda = get_modes(x),
     min = min(x),
     max = max(x),
     rango = max(x) - min(x),
@@ -137,10 +137,6 @@ Correr la función manualmente para cada columna no es muy eficiente, y menos au
 ```r
 resumen <- sapply(datos[-1], estadisticas)
 resumen
-tabla_resumen <- as.data.frame(t(resumen))
-
-# Ver tabla
-tabla_resumen
 ```
 
 - `datos[-1]` excluye la primer columna (especie)
