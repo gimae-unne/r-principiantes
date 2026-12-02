@@ -9,7 +9,7 @@ title: "Guía 05"
 datos <- data.frame(
   especie = c("Sp1", "Sp2", "Sp3", "Sp4", "Sp5", "Sp6"),
   bosque = c(10, 15, 20, 12, 15, 18),
-  pastizal = c(5, 3, 8, 4, 5, 8),
+  pastizal = c(5, 3, 8, 4, 5, 7),
   palmar = c(8, 10, 12, 6, 9, 10)
 )
 
@@ -137,9 +137,24 @@ Correr la función manualmente para cada columna no es muy eficiente, y menos au
 ```r
 resumen <- sapply(datos[-1], estadisticas)
 resumen
+tabla_resumen <- as.data.frame(t(resumen))
+
+# Ver tabla
+tabla_resumen
 ```
 
 - `datos[-1]` excluye la primer columna (especie)
 - `sapply()` aplica la función `estadisticas` a cada columna.
 - `t()` transpone la matriz
 - `as.data.frame()` convierte la matriz en un data frame.
+
+# Guarda los resultados
+
+Reemplacen `___` por su carpeta de salida
+
+```r
+# Guardar como csv
+write.csv(tabla_resumen, "___/resumen_estadistico.csv", row.names = TRUE)
+```
+
+Y ¿Cómo guardabamos un archivo separado por ; (punto y coma)?
