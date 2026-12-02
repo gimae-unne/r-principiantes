@@ -65,7 +65,7 @@ Para algunos analisis se utilizan datos de incidencia, para poder convertir nues
 
 ```r
 # Método base
-matriz_incidencia <- ifelse(abundancia_ec, > 0, 1, 0)
+matriz_incidencia <- ifelse(abundancia_ec > 0, 1, 0)
 
 # Utilizando vegan
 library(vegan)
@@ -96,8 +96,8 @@ Lo anterior es util para guardar tablas, pero ¿que pasa si queremos guardar un 
 # Vamos a crear una lista con la tabla de abundancia e incidencia primero
 
 tablas <- list(
-  abundancia = abundancia_ec
-  incidencia = matriz_incidencia_vg
+  abundancia = abundancia_ec,
+  incidencia = matriz_incidencia
 )
 
 # Guardar un archivo RDS
