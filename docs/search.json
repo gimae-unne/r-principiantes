@@ -4,7 +4,7 @@
     "href": "guias/guia_06/index.html",
     "title": "Guía 06",
     "section": "",
-    "text": "Anteriormente estabamos cargando los paquetes cuando los necesitabamos en el script, pero lo ideal es cargarlos a todos al principio del script.\n# Paquetes\nlibrary(tidyverse)\nlibrary(dunn.test)"
+    "text": "Anteriormente estabamos cargando los paquetes cuando los necesitabamos en el script, pero lo ideal es cargarlos a todos al principio del script.\n# Paquetes\nlibrary(tidyverse)\nlibrary(dunn.test)\n\n\n\n\n\n\nNota\n\n\n\nPara esta guía vamos a utilizar los siguientes datos. También disponibles en el classroom."
   },
   {
     "objectID": "guias/guia_06/index.html#creación-de-un-data-frame-artificial",

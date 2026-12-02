@@ -12,6 +12,11 @@ library(tidyverse)
 library(dunn.test)
 ```
 
+::: {.callout-note}
+Para esta guía vamos a utilizar los siguientes [datos](https://drive.google.com/file/d/1lmGWVi_56yCi2-2DG0IJmQ90rnfqyZaF/view). También disponibles en el classroom.
+:::
+
+
 # Pruebas paramétricas
 
 ## Creación de un data frame artificial
@@ -82,9 +87,11 @@ r_rank_biserial <- rank_biserial(nivel_anticuerpo ~ grupo, data = df_mann_whitne
 
 Para comprobar si existen diferencias significativas entre más de dos grupos debemos utilizar ANOVA para variables paramétricas y Kruskal-Wallis para variables no paramétricas.
 
+Reemplazar `___` por la carpeta donde guardaron los datos
+
 ```r
 # Carga de datos
-df_hormigas <- read.csv()
+df_hormigas <- read.csv("___/df_hormigas.csv", header = TRUE)
 ```
 
 # ANOVA

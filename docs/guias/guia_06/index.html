@@ -241,6 +241,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># Paquetes</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="fu">library</span>(dunn.test)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para esta guía vamos a utilizar los siguientes <a href="https://drive.google.com/file/d/1lmGWVi_56yCi2-2DG0IJmQ90rnfqyZaF/view">datos</a>. También disponibles en el classroom.</p>
+</div>
+</div>
 </section>
 <section id="pruebas-paramétricas" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Pruebas paramétricas</h1>
@@ -301,8 +314,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="y-si-hay-más-de-dos-grupos" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> ¿Y si hay más de dos grupos?</h1>
 <p>Para comprobar si existen diferencias significativas entre más de dos grupos debemos utilizar ANOVA para variables paramétricas y Kruskal-Wallis para variables no paramétricas.</p>
+<p>Reemplazar <code>___</code> por la carpeta donde guardaron los datos</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># Carga de datos</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>df_hormigas <span class="ot">&lt;-</span> <span class="fu">read.csv</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>df_hormigas <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"___/df_hormigas.csv"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="anova" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> ANOVA</h1>
