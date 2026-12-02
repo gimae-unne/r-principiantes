@@ -187,7 +187,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#calcular-medidas-de-tendencia-central-por-tratamiento" id="toc-calcular-medidas-de-tendencia-central-por-tratamiento" class="nav-link" data-scroll-target="#calcular-medidas-de-tendencia-central-por-tratamiento"><span class="header-section-number">2</span> Calcular medidas de tendencia central por tratamiento</a></li>
   <li><a href="#calcular-medidas-de-dispersión-por-tratamiento" id="toc-calcular-medidas-de-dispersión-por-tratamiento" class="nav-link" data-scroll-target="#calcular-medidas-de-dispersión-por-tratamiento"><span class="header-section-number">3</span> Calcular medidas de dispersión por tratamiento</a></li>
   <li><a href="#calcular-medidas-de-posición-or-tratamiento" id="toc-calcular-medidas-de-posición-or-tratamiento" class="nav-link" data-scroll-target="#calcular-medidas-de-posición-or-tratamiento"><span class="header-section-number">4</span> Calcular medidas de posición or tratamiento</a></li>
-  <li><a href="#función-para-calcular-todas-las-estadísticas" id="toc-función-para-calcular-todas-las-estadísticas" class="nav-link" data-scroll-target="#función-para-calcular-todas-las-estadísticas"><span class="header-section-number">5</span> Función para calcular todas las estadísticas</a></li>
+  <li><a href="#funciones" id="toc-funciones" class="nav-link" data-scroll-target="#funciones"><span class="header-section-number">5</span> Funciones</a>
+  <ul class="collapse">
+  <li><a href="#calcular-la-moda" id="toc-calcular-la-moda" class="nav-link" data-scroll-target="#calcular-la-moda"><span class="header-section-number">5.1</span> Calcular la moda</a></li>
+  </ul></li>
   <li><a href="#generación-de-tabla-resumen" id="toc-generación-de-tabla-resumen" class="nav-link" data-scroll-target="#generación-de-tabla-resumen"><span class="header-section-number">6</span> Generación de tabla resumen</a></li>
   <li><a href="#guarda-los-resultados" id="toc-guarda-los-resultados" class="nav-link" data-scroll-target="#guarda-los-resultados"><span class="header-section-number">7</span> Guarda los resultados</a></li>
   </ul>
@@ -236,25 +239,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="calcular-medidas-de-tendencia-central-por-tratamiento" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Calcular medidas de tendencia central por tratamiento</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># Media por tratamiento</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># Media</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>media_bosque <span class="ot">&lt;-</span> <span class="fu">mean</span>(datos<span class="sc">$</span>bosque)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>media_pastizal <span class="ot">&lt;-</span> <span class="fu">mean</span>(datos<span class="sc">$</span>pastizal)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>media_palmar <span class="ot">&lt;-</span> <span class="fu">mean</span>(datos<span class="sc">$</span>palmar)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a><span class="co"># Mediana por tratamiento</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>mediana_bosque <span class="ot">&lt;-</span> <span class="fu">median</span>(datos<span class="sc">$</span>bosque)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>mediana_pastizal <span class="ot">&lt;-</span> <span class="fu">median</span>(datos<span class="sc">$</span>pastizal)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>mediana_palmar <span class="ot">&lt;-</span> <span class="fu">median</span>(datos<span class="sc">$</span>palmar)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a><span class="co"># Moda (función personalizada)</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>get_mode <span class="ot">&lt;-</span> <span class="cf">function</span>(v) {</span>
-<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>  uniqv <span class="ot">&lt;-</span> <span class="fu">unique</span>(v)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-label="14"></a>  uniqv[<span class="fu">which.max</span>(<span class="fu">tabulate</span>(<span class="fu">match</span>(v, uniqv)))]</span>
-<span id="cb2-15"><a href="#cb2-15" aria-label="15"></a>}</span>
-<span id="cb2-16"><a href="#cb2-16" aria-label="16"></a></span>
-<span id="cb2-17"><a href="#cb2-17" aria-label="17"></a>moda_bosque <span class="ot">&lt;-</span> <span class="fu">get_mode</span>(datos<span class="sc">$</span>bosque)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-label="18"></a>moda_pastizal <span class="ot">&lt;-</span> <span class="fu">get_mode</span>(datos<span class="sc">$</span>pastizal)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-label="19"></a>moda_palmar <span class="ot">&lt;-</span> <span class="fu">get_mode</span>(datos<span class="sc">$</span>palmar)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a><span class="co"># Mediana</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>mediana_bosque <span class="ot">&lt;-</span> <span class="fu">median</span>(datos<span class="sc">$</span>bosque)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="calcular-medidas-de-dispersión-por-tratamiento" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Calcular medidas de dispersión por tratamiento</h1>
@@ -281,32 +270,115 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>max_bosque <span class="ot">&lt;-</span> <span class="fu">max</span>(datos<span class="sc">$</span>bosque)</span>
 <span id="cb4-8"><a href="#cb4-8" aria-label="8"></a><span class="co"># O también</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-label="9"></a>min_max_bosque <span class="ot">&lt;-</span> <span class="fu">range</span>(datos<span class="sc">$</span>bosque)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pueden intentar correr los calculos anteriores para otras columnas.</p>
+</div>
+</div>
 </section>
-<section id="función-para-calcular-todas-las-estadísticas" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Función para calcular todas las estadísticas</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>estadisticas <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">c</span>(</span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>    <span class="at">media =</span> <span class="fu">mean</span>(x),</span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>    <span class="at">mediana =</span> <span class="fu">median</span>(x),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>    <span class="at">moda =</span> <span class="fu">get_mode</span>(x),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>    <span class="at">min =</span> <span class="fu">min</span>(x),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>    <span class="at">max =</span> <span class="fu">max</span>(x),</span>
-<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a>    <span class="at">rango =</span> <span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>    <span class="at">varianza =</span> <span class="fu">var</span>(x),</span>
-<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a>    <span class="at">SD =</span> <span class="fu">sd</span>(x),</span>
-<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>    <span class="at">Q1 =</span> <span class="fu">quantile</span>(x, <span class="fl">0.25</span>),</span>
-<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>    <span class="at">Q3 =</span> <span class="fu">quantile</span>(x, <span class="fl">0.75</span>),</span>
-<span id="cb5-13"><a href="#cb5-13" aria-label="13"></a>    <span class="at">IQR =</span> <span class="fu">IQR</span>(x)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-label="14"></a>  )</span>
-<span id="cb5-15"><a href="#cb5-15" aria-label="15"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="funciones" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Funciones</h1>
+<p>Cómo se ve anteriormente si queremos hacer la misma serie de calculos varias veces debemos repetir el mismo código. Para evitar esto es posible crear funciones, que son bloques de código que pueden tomar argumentos y retornar un resultado. Las cuales las podemos llamar y así evitar repetir los mismos pasos cada vez. Por ejemplo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># Funcion que calcula el doble</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>doble <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  x <span class="sc">*</span> <span class="dv">2</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a><span class="fu">doble</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Creen una función que tome dos argumentos y los sume entre ellos.</p>
+</div>
+</div>
+<section id="calcular-la-moda" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="calcular-la-moda"><span class="header-section-number">5.1</span> Calcular la moda</h2>
+<p>Las funciones no solamente nos permiten reusar código de forma sencilla. También las podemos usar para crear funciones que no existen por defecto en R, como una para calcular la moda por ejemplo.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># Moda (función personalizada)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>get_modes <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  ux <span class="ot">&lt;-</span> <span class="fu">unique</span>(x)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>  tab <span class="ot">&lt;-</span> <span class="fu">tabulate</span>(<span class="fu">match</span>(x, ux))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>  ux[tab <span class="sc">==</span> <span class="fu">max</span>(tab)]</span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>}</span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a>moda_bosque <span class="ot">&lt;-</span> <span class="fu">get_mode</span>(datos<span class="sc">$</span>bosque)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>moda_pastizal <span class="ot">&lt;-</span> <span class="fu">get_mode</span>(datos<span class="sc">$</span>pastizal)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>moda_palmar <span class="ot">&lt;-</span> <span class="fu">get_mode</span>(datos<span class="sc">$</span>palmar)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El siguiente fragmento de código oculto, <strong>no los expandan aún</strong>, es una funcion que toma como entrada un vector (o columna) y calcula todos estadisticos vistos hasta ahora. Dandonos como resultado un vector con nombres, donde cada elemento es un estadístico. Antes de verla, vamos a intentar crearla juntos desde cero. También tienen una pista con una función que calcula solo un estadistico</p>
+<div class="callout callout-style-default callout-tip callout-titled" data-ollapse="true">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>estadisticas <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>  <span class="fu">c</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a>    <span class="at">media =</span> <span class="fu">mean</span>(x)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>  )</span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ver código
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>estadisticas <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">c</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>    <span class="at">media =</span> <span class="fu">mean</span>(x),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>    <span class="at">mediana =</span> <span class="fu">median</span>(x),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>    <span class="at">moda =</span> <span class="fu">get_mode</span>(x),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>    <span class="at">min =</span> <span class="fu">min</span>(x),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>    <span class="at">max =</span> <span class="fu">max</span>(x),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>    <span class="at">rango =</span> <span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>    <span class="at">varianza =</span> <span class="fu">var</span>(x),</span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>    <span class="at">SD =</span> <span class="fu">sd</span>(x),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>    <span class="at">Q1 =</span> <span class="fu">quantile</span>(x, <span class="fl">0.25</span>),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>    <span class="at">Q3 =</span> <span class="fu">quantile</span>(x, <span class="fl">0.75</span>),</span>
+<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a>    <span class="at">IQR =</span> <span class="fu">IQR</span>(x)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a>  )</span>
+<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="generación-de-tabla-resumen" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Generación de tabla resumen</h1>
 <p>Correr la función manualmente para cada columna no es muy eficiente, y menos aun si nuestra tabla tiene muchas columnas. Para aplicar una misma función a todas las columnas de una tabla podemos usar <code>sapply()</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>resumen <span class="ot">&lt;-</span> <span class="fu">sapply</span>(datos[, <span class="sc">-</span><span class="dv">1</span>], estadisticas)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>tabla_resumen <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">t</span>(resumen))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a>resumen <span class="ot">&lt;-</span> <span class="fu">sapply</span>(datos[<span class="sc">-</span><span class="dv">1</span>], estadisticas)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>resumen</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>tabla_resumen <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">t</span>(resumen))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="co"># Ver tabla</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>tabla_resumen</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>datos[, -1]</code> excluye la primer columna (especie)</li>
+<li><code>datos[-1]</code> excluye la primer columna (especie)</li>
 <li><code>sapply()</code> aplica la función <code>estadisticas</code> a cada columna.</li>
 <li><code>t()</code> transpone la matriz</li>
 <li><code>as.data.frame()</code> convierte la matriz en un data frame.</li>
@@ -314,11 +386,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="guarda-los-resultados" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Guarda los resultados</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co"># Ver tabla</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a>tabla_resumen</span>
-<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="co"># Guardar como csv</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="fu">write.csv</span>(tabla_resumen, <span class="st">"output/tables/resumen_estadistico.csv"</span>, <span class="at">row.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Reemplacen <code>___</code> por su carpeta de salida</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co"># Guardar como csv</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="fu">write.csv</span>(tabla_resumen, <span class="st">"___/resumen_estadistico.csv"</span>, <span class="at">row.names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Y ¿Cómo guardabamos un archivo separado por ; (punto y coma)?</p>
 
 
 </section>

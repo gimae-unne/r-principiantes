@@ -296,7 +296,7 @@ Tip
 <h1 data-number="3"><span class="header-section-number">3</span> Convertir datos de abundancia en datos de incidencia (presencia/ausencia)</h1>
 <p>Para algunos analisis se utilizan datos de incidencia, para poder convertir nuestra tabla de abundancias en una de incidencia reemplazamos todos los valores mayores a cero por unos.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co"># Método base</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>matriz_incidencia <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(abundancia_ec, <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>matriz_incidencia <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(abundancia_ec <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-label="3"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="co"># Utilizando vegan</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="fu">library</span>(vegan)</span>
@@ -328,8 +328,8 @@ Nota
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># Vamos a crear una lista con la tabla de abundancia e incidencia primero</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-label="2"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>tablas <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="at">abundancia =</span> abundancia_ec</span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>  <span class="at">incidencia =</span> matriz_incidencia_vg</span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="at">abundancia =</span> abundancia_ec,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>  <span class="at">incidencia =</span> matriz_incidencia</span>
 <span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>)</span>
 <span id="cb5-7"><a href="#cb5-7" aria-label="7"></a></span>
 <span id="cb5-8"><a href="#cb5-8" aria-label="8"></a><span class="co"># Guardar un archivo RDS</span></span>
