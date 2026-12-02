@@ -20,25 +20,11 @@ datos
 # Calcular medidas de tendencia central por tratamiento
 
 ```r
-# Media por tratamiento
+# Media
 media_bosque <- mean(datos$bosque)
-media_pastizal <- mean(datos$pastizal)
-media_palmar <- mean(datos$palmar)
 
-# Mediana por tratamiento
+# Mediana
 mediana_bosque <- median(datos$bosque)
-mediana_pastizal <- median(datos$pastizal)
-mediana_palmar <- median(datos$palmar)
-
-# Moda (función personalizada)
-get_mode <- function(v) {
-  uniqv <- unique(v)
-  uniqv[which.max(tabulate(match(v, uniqv)))]
-}
-
-moda_bosque <- get_mode(datos$bosque)
-moda_pastizal <- get_mode(datos$pastizal)
-moda_palmar <- get_mode(datos$palmar)
 ```
 
 # Calcular medidas de dispersión por tratamiento
@@ -71,7 +57,58 @@ max_bosque <- max(datos$bosque)
 min_max_bosque <- range(datos$bosque)
 ```
 
-# Función para calcular todas las estadísticas
+::: {.callout-tip}
+Pueden intentar correr los calculos anteriores para otras columnas.
+:::
+
+# Funciones
+
+Cómo se ve anteriormente si queremos hacer la misma serie de calculos varias veces debemos repetir el mismo código. Para evitar esto es posible crear funciones, que son bloques de código que pueden tomar argumentos y retornar un resultado. Las cuales las podemos llamar y así evitar repetir los mismos pasos cada vez. Por ejemplo:
+
+```r
+# Funcion que calcula el doble
+doble <- function(x) {
+  x * 2
+}
+doble(5)
+```
+
+::: {.callout-tip}
+Creen una función que tome dos argumentos y los sume entre ellos.
+:::
+
+## Calcular la moda
+
+Las funciones no solamente nos permiten reusar código de forma sencilla. También las podemos usar para crear funciones que no existen por defecto en R, como una para calcular la moda por ejemplo.
+
+```r
+# Moda (función personalizada)
+get_modes <- function(x) {
+  ux <- unique(x)
+  tab <- tabulate(match(x, ux))
+  ux[tab == max(tab)]
+}
+
+moda_bosque <- get_mode(datos$bosque)
+moda_pastizal <- get_mode(datos$pastizal)
+moda_palmar <- get_mode(datos$palmar)
+```
+
+El siguiente fragmento de código oculto, **no los expandan aún**, es una funcion que toma como entrada un vector (o columna) y calcula todos estadisticos vistos hasta ahora. Dandonos como resultado un vector con nombres, donde cada elemento es un estadístico. Antes de verla, vamos a intentar crearla juntos desde cero. También tienen una pista con una función que calcula solo un estadistico
+
+::: {.callout-tip ollapse="true" title="Pista"}
+
+```r
+estadisticas <- function(x) {
+  c(
+    media = mean(x)
+  )
+}
+```
+
+:::
+
+::: {.callout-note collapse="true" title="Ver código" icon="false"}
 
 ```r
 estadisticas <- function(x) {
@@ -91,26 +128,33 @@ estadisticas <- function(x) {
 }
 ```
 
+:::
+
 # Generación de tabla resumen
 
 Correr la función manualmente para cada columna no es muy eficiente, y menos aun si nuestra tabla tiene muchas columnas. Para aplicar una misma función a todas las columnas de una tabla podemos usar `sapply()`.
 
 ```r
-resumen <- sapply(datos[, -1], estadisticas)
+resumen <- sapply(datos[-1], estadisticas)
+resumen
 tabla_resumen <- as.data.frame(t(resumen))
+
+# Ver tabla
+tabla_resumen
 ```
 
-- `datos[, -1]` excluye la primer columna (especie)
+- `datos[-1]` excluye la primer columna (especie)
 - `sapply()` aplica la función `estadisticas` a cada columna.
 - `t()` transpone la matriz
 - `as.data.frame()` convierte la matriz en un data frame.
 
 # Guarda los resultados
 
-```r
-# Ver tabla
-tabla_resumen
+Reemplacen `___` por su carpeta de salida
 
+```r
 # Guardar como csv
-write.csv(tabla_resumen, "output/tables/resumen_estadistico.csv", row.names = TRUE)
+write.csv(tabla_resumen, "___/resumen_estadistico.csv", row.names = TRUE)
 ```
+
+Y ¿Cómo guardabamos un archivo separado por ; (punto y coma)?
