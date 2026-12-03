@@ -278,7 +278,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Por ejemplo para crear un gráfico de dispersión con ggplot2</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="fu">ggplot</span>(ant_traits, <span class="fu">aes</span>(<span class="at">x =</span> BodyLength_mm, <span class="at">y =</span> HeadWidth_mm)) <span class="sc">+</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)<span class="er">)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Como vemos los gráficos se crean mediante una lógica de capas, añadiendo una sobre la otra mediante el operador <code>+</code>.</p>
 <ul>
 <li><code>ggplot()</code> crea el objeto del gráfico, <strong>siempre</strong> esta presente.</li>

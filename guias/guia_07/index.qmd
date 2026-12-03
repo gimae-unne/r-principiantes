@@ -62,7 +62,7 @@ Por ejemplo para crear un gráfico de dispersión con ggplot2
 ```r
 ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +
   geom_point() +
-  geom_smooth(method = "lm"))
+  geom_smooth(method = "lm")
 ```
 
 Como vemos los gráficos se crean mediante una lógica de capas, añadiendo una sobre la otra mediante el operador `+`.
