@@ -42,136 +42,144 @@ ant_traits$Diet <- factor(ant_traits$Diet)
 
 ```r
 # Histrograma
-hist(ant_traits$BodyLenght_mm)
+hist(ant_traits$BodyLength_mm)
 
 # Gráfico de dispersión
 plot(x = ant_traits$Body_lenght_mm, y = ant_traits$HeadWidth_mm)
+# Agrega línea de regresión
+abline(lm(HeadWidth_mm ~ BodyLength_mm, ants_traits))
 
 # Gráfico de cajas (boxplot)
-boxplot(formula = ant_traits$BodyLenght_mm ~ ant_traits$Habitat)
-```
-
-## Gráficos base personalizados
-
-```r
-# Histrograma
-plot(
-  ant_traits$BodyLenght_mm,
-  col = "#74C9BC", # Color de relleno
-  border = "blue", # Color del borde
-  main = "Distribución de la longitud corporal" # Título
-  xlab = "Longitud corporal (mm)", # Etiquera eje x
-  ylba = "Conteo (frecuencias)" # Etiqueta eje y
-)
-
-# Gráfico de dispersión
-plot(
-  ant_traits$BodyLenght_mm, ants_traits$HeadWidth_mm,
-  col = "#C04F22", # color de los puntos
-  pch = 16, # Forma del punto (circulo relleno)
-  cex = 1.15 # Tamaño del punto (1.15 veces el tamaño normal)
-  main = "Relación longitud corporal - ancho de la cabeza", # Título
-  xlab = "Longitud corporal (mm)", # Etiqueta eje x
-  ylab = "Ancho de cabeza (mm)" # Etiqueta eje y
-  )
-  # Agrega línea de regresión
-  abline(lm(HeadWidth_mm ~ BodyLenght_mm, ants_traits), col = "gold4")
+boxplot(formula = ant_traits$BodyLength_mm ~ ant_traits$Habitat)
 ```
 
 # Gráficos con ggplot2
 
-Utilizando `ggplot2` podemos crear gráficos mucho más personalizables que los gráficos base de R, donde podemos cambiar desde los colores hasta la tipografia siguiendo siempre la misma estructura básica.
+La liberia `ggplot2` no solo nos permite crear gráficos mucho más personalizables que los gráficos base de R. Lo más importante que nos ofrece una libreria es todo una gramatica para la creación de gráficos.
 
 Por ejemplo para crear un gráfico de dispersión con ggplot2
 
 ```r
-ggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +
+ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +
   geom_point() +
-  geom_smooth(method = "lm", se = FALSE)
+  geom_smooth(method = "lm"))
 ```
 
-Como vemos los gráficos en ggplot2 se crear mediante una lógica de capas, añadiendo una sobre la otra mediante el operador `+`. En este caso
+Como vemos los gráficos se crean mediante una lógica de capas, añadiendo una sobre la otra mediante el operador `+`.
 
 - `ggplot()` crea el objeto del gráfico, **siempre** esta presente.
-- `geom_point()` añade puntos siguiendo el mapeado definido en `aes()` dentro de `gggplot()` (x = BodyLenght_mm, y = Headwitdth_mm).
-- `geom_smooth()` añade una líne de regresión
+- `geom_point()` añade puntos siguiendo el mapeado definido en `aes()` dentro de `ggplot()` (x = BodyLength_mm, y = Headwitdth_mm).
+- `geom_smooth()` añade una línea de regresión
 
-A continuación veremos distintos tipos de gráficos para que se familiaricen con los geomas disponibles en ggplot2 y luego veremos como personalizar los gráficos.
+::: {.callout-note}
+¿Qúe pasará si cambio el orden de las capas? En este caso si coloco primero `geom_smooth()` y luego `geom_point()`
+:::
 
-## Boxplot
+Sabiendo que el geoma para un boxplot es `geom_boxplot()`. Utilizando el dataframe `ants_traits`, ¿cómo crearia un boxplot que compare la longitud del cuerpo entre los habitats (x = habitad, y = longitud del cuerpo)?
 
-```r
-ggplot(ants_traits, aes(x = StingerPresence, y = Abundance)) +
-  geom_boxplot()
-```
+## Gráficos "modulares"
 
-## Histrograma, densidad, y gráfico de puntos
-
-```r
-# Histograma
-ggplot(ants_traits, aes(x = Abundance)) +
-  geom_histrogram()
-
-# Grágfico de densidad
-ggplot(ants_traits, aes(x = Abundance)) +
-  geom_density()
-
-# Gráfico de puntos
-ggplot(ants_traits, aes(x = Abundance)) +
-  geom_dotplot()
-```
-
-## Gráficos de barras
-
-```r
-# Con una variable
-ggplot(ant_traits, aes(x = Habitat)) +
-  geom_bar()
-
-# Con una variable continua y una categórica
-ggplot(ant_traits, aes(x = Habitat, y = FoodItems)) +
-  geom_bar(stat = "identity")
-
-ggplot(ant_traits, aes(x = Habitat, y = Abundance)) +
-  geom_col()
-```
-
-## Boxplot Y gráfico de violin
-
-```r
-# Boxplot
-ggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +
-  geom_boxplot()
-
-# Gráfico de violin
-ggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +
-  geom_violin()
-```
-
-## Gráficos de puntos
+Algo muy util que nos permite ggplot2 es asignar gráficos a una variable para luego poder llamar a esta y agregar más capas. Por ejemplo
 
 ```r
 # Gráfico de puntos
-ggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +
-  geom_points()
-
-# Gráfico de puntos con línea de regresión
-ggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +
-  geom_points() +
-  geom_smooth(stat = "lm")
-```
-
-## Es posible combinar gráficos
-
-```r
-ggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +
-  geom_violin() +
+grafico_puntos <- ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +
   geom_point()
+grafico_puntos
+
+# Ahora quiero agregar una línea de regresion pero sin perder lo anterior
+grafico_puntos +
+  geom_smooth(method = "lm")
 ```
+
+## Temas
+
+A traves del elementos llamados `theme_*()`, tenemos disponibles distintos temas que nos permiten cambiar la apariencia rapidamente.
+
+```r
+ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  theme_classic()
+```
+
+Algunos de los otros disponibles son `theme_bw()`, `theme_dark()`, `theme_minimal()`, etc. Si buscan la ayuda de uno de los temas podran ver todos los disponibles y sus opciones.
+
+## Paletas de colores científicas
+
+En ggplot, a traves de ColorBrewer, tenemos displonibles varias paletar de colores científicas. Las cuales estan diseñadas para tener algo contraste, ser legibles en blanco y negro e incluso por personas con daltonismo.
+
+```r
+ggplot(ant_traits, aes(x = Habitat, y = BodyLength_mm, color = Habitat)) +
+  geom_boxplot() +
+  scale_color_brewer(palette = "Set1") +
+  theme_classic()
+```
+## Varios gráficos en uno
+
+A traves del elemento `facet_wrap()` es posible dividir un gráfico en varios cuadros de acuerdo a una variable de agrupación.
+
+```r
+# Coloreo los puntos por habitat
+ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm, color = Habitat)) +
+  geom_point()
+
+# Separo cada habitat en un gráfico
+ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm, color = Habitat)) +
+  geom_point() +
+  facet_wrap(~ Habitat, ncol = 1)
+```
+
+## Cambiar titulos y ejes
+
+```r
+ggplot(ant_traits, aes(x = Habitat, y = BodyLength_mm, color = Habitat)) +
+  geom_boxplot() +
+  scale_color_brewer(palette = "Set1") +
+  labs(
+    title = "Longitud corporal por habitat",
+    x = "Habitat",
+    y = "Longitud corporal (mm)"
+  ) +
+  theme_classic()
+
+# Si quiero cambiar la tipografia o el tamaño
+ggplot(ant_traits, aes(x = Habitat, y = BodyLength_mm, color = Habitat)) +
+  geom_boxplot() +
+  scale_color_brewer(palette = "Set1") +
+  labs(
+    title = "Longitud corporal por habitat",
+    x = "Habitat",
+    y = "Longitud corporal (mm)"
+  ) +
+  theme_classic(base_size = 15, base_family = "serif")
+```
+
+## Cómo guardar un gráfico
+
+Para guardar un gráfico usamos la función `ggsave()` pero debemos tener nuestros gráficos asignados en una variable. Recuerden reemplazar `___` por su carpeta de salida.
+
+```r
+reg_lineal <- ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  theme_classic()
+
+ggsave("___/reg_lineal.png", reg_lineal, dpi = 300, width = 2000, height = 2000, units = "px")
+```
+
+- `dpi` nos permite elegir la resolución en puntos por pulgada.
+- `width =` modifical el ancho.
+- `height =` modifica la altura.
+- `units =` nos permite elegir las unidades para la altura y ancho, en este caso pixeles pero pueden ser puntos, pulgadas, etc.
+
+::: {.callout-note}
+Ahora vamos a intentar hacer un gráfico con los resultados de nuestro analisis post-hoc del ANOVA (TukeyHSD). Cargando la tabla llamada `tukey_riqueza.csv`
+:::
 
 # Personalización de gráficos con ggplot2
 
-A continuación verán varios gráficos demostrando la gran versatilidad que nos ofrece ggplot. Y también notaran que es posibles asignar los gráficos de ggplot a una variable (lo cual es lo recomendable).
+A continuación verán varios gráficos demostrando la gran versatilidad que nos ofrece ggplot.
 
 ```r
 ####Estéticas y Atributos
@@ -233,8 +241,8 @@ ggplot(
   scale_x_log10()
 
 #Aplicando todo
-Figura1 <- ggplot(data = ant_traits, aes(x = BodyLength_mm, fill = Habitat))
-+geom_density(color = "black", linewidth = 1, linetype = 5, alpha = 0.75) +
+Figura1 <- ggplot(data = ant_traits, aes(x = BodyLength_mm, fill = Habitat)) +
+geom_density(color = "black", linewidth = 1, linetype = 5, alpha = 0.75) +
   scale_fill_jama(name = "Tipo de \nhábitat")
 Figura1
 
@@ -380,7 +388,3 @@ Figura6 <- ant_traits |>
 
 ggarrange(Figura5, Figura6, common.legend = T, legend = "bottom")
 ```
-
-::: {.callout-tip}
-Intenten hacer sus propios cambios tantos en los gráficos base como en los de ggplot.
-:::

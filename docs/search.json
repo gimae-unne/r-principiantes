@@ -196,52 +196,45 @@
     "text": "# Instalación (correr solamente una vez en caso de no tener los paquetes)\ninstall.packages(\"ggthemes\")\ninstall.packages(\"ggsci\")\ninstall.packages(\"ggpubr\")\ninstall.packages(\"gapminder\")\ninstall.packages(\"viridis\")\ninstall.packages(\"RColorBrewer\")\n\n# Carga de librerias\nlibrary(tidyverse)\nlibrary(ggthemes)\nlibrary(ggsci)\nlibrary(ggpubr)\nlibrary(gapminder)\nlibrary(viridis)\nlibrary(RColorBrewer)"
   },
   {
-    "objectID": "guias/guia_07/index.html#gráficos-base-personalizados",
-    "href": "guias/guia_07/index.html#gráficos-base-personalizados",
+    "objectID": "guias/guia_07/index.html#gráficos-modulares",
+    "href": "guias/guia_07/index.html#gráficos-modulares",
     "title": "Guía 07",
-    "section": "3.1 Gráficos base personalizados",
-    "text": "3.1 Gráficos base personalizados\n# Histrograma\nplot(\n  ant_traits$BodyLenght_mm,\n  col = \"#74C9BC\", # Color de relleno\n  border = \"blue\", # Color del borde\n  main = \"Distribución de la longitud corporal\" # Título\n  xlab = \"Longitud corporal (mm)\", # Etiquera eje x\n  ylba = \"Conteo (frecuencias)\" # Etiqueta eje y\n)\n\n# Gráfico de dispersión\nplot(\n  ant_traits$BodyLenght_mm, ants_traits$HeadWidth_mm,\n  col = \"#C04F22\", # color de los puntos\n  pch = 16, # Forma del punto (circulo relleno)\n  cex = 1.15 # Tamaño del punto (1.15 veces el tamaño normal)\n  main = \"Relación longitud corporal - ancho de la cabeza\", # Título\n  xlab = \"Longitud corporal (mm)\", # Etiqueta eje x\n  ylab = \"Ancho de cabeza (mm)\" # Etiqueta eje y\n  )\n  # Agrega línea de regresión\n  abline(lm(HeadWidth_mm ~ BodyLenght_mm, ants_traits), col = \"gold4\")"
+    "section": "4.1 Gráficos “modulares”",
+    "text": "4.1 Gráficos “modulares”\nAlgo muy util que nos permite ggplot2 es asignar gráficos a una variable para luego poder llamar a esta y agregar más capas. Por ejemplo\n# Gráfico de puntos\ngrafico_puntos &lt;- ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +\n  geom_point()\ngrafico_puntos\n\n# Ahora quiero agregar una línea de regresion pero sin perder lo anterior\ngrafico_puntos +\n  geom_smooth(method = \"lm\")"
   },
   {
-    "objectID": "guias/guia_07/index.html#boxplot",
-    "href": "guias/guia_07/index.html#boxplot",
+    "objectID": "guias/guia_07/index.html#temas",
+    "href": "guias/guia_07/index.html#temas",
     "title": "Guía 07",
-    "section": "4.1 Boxplot",
-    "text": "4.1 Boxplot\nggplot(ants_traits, aes(x = StingerPresence, y = Abundance)) +\n  geom_boxplot()"
+    "section": "4.2 Temas",
+    "text": "4.2 Temas\nA traves del elementos llamados theme_*(), tenemos disponibles distintos temas que nos permiten cambiar la apariencia rapidamente.\nggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  theme_classic()\nAlgunos de los otros disponibles son theme_bw(), theme_dark(), theme_minimal(), etc. Si buscan la ayuda de uno de los temas podran ver todos los disponibles y sus opciones."
   },
   {
-    "objectID": "guias/guia_07/index.html#histrograma-densidad-y-gráfico-de-puntos",
-    "href": "guias/guia_07/index.html#histrograma-densidad-y-gráfico-de-puntos",
+    "objectID": "guias/guia_07/index.html#paletas-de-colores-científicas",
+    "href": "guias/guia_07/index.html#paletas-de-colores-científicas",
     "title": "Guía 07",
-    "section": "4.2 Histrograma, densidad, y gráfico de puntos",
-    "text": "4.2 Histrograma, densidad, y gráfico de puntos\n# Histograma\nggplot(ants_traits, aes(x = Abundance)) +\n  geom_histrogram()\n\n# Grágfico de densidad\nggplot(ants_traits, aes(x = Abundance)) +\n  geom_density()\n\n# Gráfico de puntos\nggplot(ants_traits, aes(x = Abundance)) +\n  geom_dotplot()"
+    "section": "4.3 Paletas de colores científicas",
+    "text": "4.3 Paletas de colores científicas\nEn ggplot, a traves de ColorBrewer, tenemos displonibles varias paletar de colores científicas. Las cuales estan diseñadas para tener algo contraste, ser legibles en blanco y negro e incluso por personas con daltonismo.\nggplot(ant_traits, aes(x = Habitat, y = BodyLength_mm, color = Habitat)) +\n  geom_boxplot() +\n  scale_color_brewer(palette = \"Set1\") +\n  theme_classic()"
   },
   {
-    "objectID": "guias/guia_07/index.html#gráficos-de-barras",
-    "href": "guias/guia_07/index.html#gráficos-de-barras",
+    "objectID": "guias/guia_07/index.html#varios-gráficos-en-uno",
+    "href": "guias/guia_07/index.html#varios-gráficos-en-uno",
     "title": "Guía 07",
-    "section": "4.3 Gráficos de barras",
-    "text": "4.3 Gráficos de barras\n# Con una variable\nggplot(ant_traits, aes(x = Habitat)) +\n  geom_bar()\n\n# Con una variable continua y una categórica\nggplot(ant_traits, aes(x = Habitat, y = FoodItems)) +\n  geom_bar(stat = \"identity\")\n\nggplot(ant_traits, aes(x = Habitat, y = Abundance)) +\n  geom_col()"
+    "section": "4.4 Varios gráficos en uno",
+    "text": "4.4 Varios gráficos en uno\nA traves del elemento facet_wrap() es posible dividir un gráfico en varios cuadros de acuerdo a una variable de agrupación.\n# Coloreo los puntos por habitat\nggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm, color = Habitat)) +\n  geom_point()\n\n# Separo cada habitat en un gráfico\nggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm, color = Habitat)) +\n  geom_point() +\n  facet_wrap(~ Habitat, ncol = 1)"
   },
   {
-    "objectID": "guias/guia_07/index.html#boxplot-y-gráfico-de-violin",
-    "href": "guias/guia_07/index.html#boxplot-y-gráfico-de-violin",
+    "objectID": "guias/guia_07/index.html#cambiar-titulos-y-ejes",
+    "href": "guias/guia_07/index.html#cambiar-titulos-y-ejes",
     "title": "Guía 07",
-    "section": "4.4 Boxplot Y gráfico de violin",
-    "text": "4.4 Boxplot Y gráfico de violin\n# Boxplot\nggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +\n  geom_boxplot()\n\n# Gráfico de violin\nggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +\n  geom_violin()"
+    "section": "4.5 Cambiar titulos y ejes",
+    "text": "4.5 Cambiar titulos y ejes\nggplot(ant_traits, aes(x = Habitat, y = BodyLength_mm, color = Habitat)) +\n  geom_boxplot() +\n  scale_color_brewer(palette = \"Set1\") +\n  labs(\n    title = \"Longitud corporal por habitat\",\n    x = \"Habitat\",\n    y = \"Longitud corporal (mm)\"\n  ) +\n  theme_classic()\n\n# Si quiero cambiar la tipografia o el tamaño\nggplot(ant_traits, aes(x = Habitat, y = BodyLength_mm, color = Habitat)) +\n  geom_boxplot() +\n  scale_color_brewer(palette = \"Set1\") +\n  labs(\n    title = \"Longitud corporal por habitat\",\n    x = \"Habitat\",\n    y = \"Longitud corporal (mm)\"\n  ) +\n  theme_classic(base_size = 15, base_family = \"serif\")"
   },
   {
-    "objectID": "guias/guia_07/index.html#gráficos-de-puntos",
-    "href": "guias/guia_07/index.html#gráficos-de-puntos",
+    "objectID": "guias/guia_07/index.html#cómo-guardar-un-gráfico",
+    "href": "guias/guia_07/index.html#cómo-guardar-un-gráfico",
     "title": "Guía 07",
-    "section": "4.5 Gráficos de puntos",
-    "text": "4.5 Gráficos de puntos\n# Gráfico de puntos\nggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +\n  geom_points()\n\n# Gráfico de puntos con línea de regresión\nggplot(ants_traits, aes(x = BodyLenght_mm, y = Headwitdth_mm)) +\n  geom_points() +\n  geom_smooth(stat = \"lm\")"
-  },
-  {
-    "objectID": "guias/guia_07/index.html#es-posible-combinar-gráficos",
-    "href": "guias/guia_07/index.html#es-posible-combinar-gráficos",
-    "title": "Guía 07",
-    "section": "4.6 Es posible combinar gráficos",
-    "text": "4.6 Es posible combinar gráficos\nggplot(ant_traits, aes(x = Habitat, y = BodyLenght_mm)) +\n  geom_violin() +\n  geom_point()"
+    "section": "4.6 Cómo guardar un gráfico",
+    "text": "4.6 Cómo guardar un gráfico\nPara guardar un gráfico usamos la función ggsave() pero debemos tener nuestros gráficos asignados en una variable. Recuerden reemplazar ___ por su carpeta de salida.\nreg_lineal &lt;- ggplot(ant_traits, aes(x = BodyLength_mm, y = HeadWidth_mm)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  theme_classic()\n\nggsave(\"___/reg_lineal.png\", reg_lineal, dpi = 300, width = 2000, height = 2000, units = \"px\")\n\ndpi nos permite elegir la resolución en puntos por pulgada.\nwidth = modifical el ancho.\nheight = modifica la altura.\nunits = nos permite elegir las unidades para la altura y ancho, en este caso pixeles pero pueden ser puntos, pulgadas, etc.\n\n\n\n\n\n\n\nNota\n\n\n\nAhora vamos a intentar hacer un gráfico con los resultados de nuestro analisis post-hoc del ANOVA (TukeyHSD). Cargando la tabla llamada tukey_riqueza.csv"
   }
 ]
