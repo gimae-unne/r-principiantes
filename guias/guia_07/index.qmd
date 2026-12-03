@@ -26,8 +26,11 @@ library(RColorBrewer)
 # Carga de datos
 
 ```r
-ant_traits <- read.csv("data/ant_traits_ggplot.csv", header =
-TRUE, row.names = 1, sep = ",")
+ant_traits <- read.csv(
+  "data/ant_traits_ggplot.csv",
+  header = TRUE,
+  row.names = 1
+)
 ant_traits
 str(ant_traits)
 

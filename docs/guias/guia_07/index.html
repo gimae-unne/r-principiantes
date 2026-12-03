@@ -248,16 +248,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="carga-de-datos" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Carga de datos</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>ant_traits <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/ant_traits_ggplot.csv"</span>, <span class="at">header =</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="cn">TRUE</span>, <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">sep =</span> <span class="st">","</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>ant_traits</span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a><span class="fu">str</span>(ant_traits)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>ant_traits<span class="sc">$</span>StingerPresence <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>StingerPresence)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>ant_traits<span class="sc">$</span>Behavior <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>Behavior)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>ant_traits<span class="sc">$</span>ForagingType <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>ForagingType)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>ant_traits<span class="sc">$</span>Habitat <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>Habitat)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>ant_traits<span class="sc">$</span>Diet <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>Diet)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>ant_traits <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="st">"data/ant_traits_ggplot.csv"</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="at">header =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="at">row.names =</span> <span class="dv">1</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>ant_traits</span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a><span class="fu">str</span>(ant_traits)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>ant_traits<span class="sc">$</span>StingerPresence <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>StingerPresence)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>ant_traits<span class="sc">$</span>Behavior <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>Behavior)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>ant_traits<span class="sc">$</span>ForagingType <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>ForagingType)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>ant_traits<span class="sc">$</span>Habitat <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>Habitat)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>ant_traits<span class="sc">$</span>Diet <span class="ot">&lt;-</span> <span class="fu">factor</span>(ant_traits<span class="sc">$</span>Diet)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="gráficos-base" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Gráficos base</h1>
